@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Admin | ARUNIKA</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --cream: #F3EBDD;
+    --brown: #596B50;
+    --white: #DCE5D5;
+    --dark: #3F4D38;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 250px;
+    background: var(--dark);
+    color: var(--cream);
+    padding: 28px 18px;
+    position: fixed;
+    height: 100vh;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.logo-sub {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 38px;
+}
+
+.menu-title {
+    font-size: 11px;
+    color: #bdc9b5;
+    margin: 20px 12px 12px;
+    letter-spacing: 1px;
+}
+
+.menu a {
+    display: block;
+    text-decoration: none;
+    color: var(--white);
+    padding: 13px 14px;
+    border-radius: 9px;
+    margin-bottom: 7px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: var(--brown);
+    color: white;
+}
+
+.logout {
+    position: absolute;
+    bottom: 25px;
+    left: 18px;
+    right: 18px;
+}
+
+.logout a {
+    display: block;
+    background: #596B50;
+    color: white;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 9px;
+    text-align: center;
+}
+
+/* MAIN */
+.main {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    padding: 30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.topbar h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+}
+
+.topbar p {
+    font-size: 13px;
+    color: #718069;
+    margin-top: 5px;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--white);
+    padding: 10px 15px;
+    border-radius: 12px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    background: var(--brown);
+    color: white;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+}
+
+.admin-profile small {
+    color: #718069;
+}
+
+/* CONTENT */
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+.welcome {
+    background: var(--brown);
+    color: white;
+    padding: 27px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--white);
+}
+
+/* STATISTICS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: var(--white);
+    padding: 22px;
+    border-radius: 14px;
+    border: 1px solid #d0dac9;
+}
+
+.stat-card p {
+    color: #718069;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.stat-card h2 {
+    font-size: 29px;
+    color: var(--dark);
+}
+
+.stat-icon {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+/* PANEL */
+.panel {
+    background: var(--white);
+    padding: 22px;
+    border-radius: 14px;
+    margin-bottom: 22px;
+    border: 1px solid #d0dac9;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.panel h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+}
+
+/* TABLE */
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+th, td {
+    text-align: left;
+    padding: 14px 12px;
+    border-bottom: 1px solid #cbd6c3;
+    font-size: 13px;
+}
+
+th {
+    color: var(--dark);
+    font-weight: 700;
+}
+
+td {
+    color: #596B50;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    background: #c3d4b8;
+    color: var(--dark);
+}
+
+.status.pending {
+    background: #eee0bd;
+}
+
+.status.rejected {
+    background: #e8c8c0;
+    color: #70453d;
+}
+
+/* BUTTON */
+.btn {
+    border: none;
+    background: var(--brown);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: var(--dark);
+}
+
+.btn-delete {
+    background: #8b5b50;
+}
+
+.btn-delete:hover {
+    background: #70453d;
+}
+
+/* SEARCH */
+.search {
+    padding: 10px 13px;
+    border: 1px solid #b9c8b1;
+    border-radius: 8px;
+    background: var(--cream);
+    outline: none;
+    font-family: inherit;
+    width: 220px;
+}
+
+/* FORM */
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 7px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #b9c8b1;
+    border-radius: 8px;
+    background: var(--cream);
+    font-family: inherit;
+    outline: none;
+}
+
+.form-group textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.form-box {
+    max-width: 600px;
+}
+
+.info-text {
+    font-size: 12px;
+    color: #718069;
+    margin-top: 12px;
+    line-height: 1.6;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        width: 75px;
+        padding: 20px 8px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .logo-sub,
+    .menu-title {
+        display: none;
+    }
+
+    .menu a {
+        font-size: 0;
+        text-align: center;
+        padding: 14px 5px;
+    }
+
+    .menu a span {
+        font-size: 19px;
+    }
+
+    .logout {
+        left: 7px;
+        right: 7px;
+    }
+
+    .logout a {
+        font-size: 0;
+    }
+
+    .logout a span {
+        font-size: 18px;
+    }
+
+    .main {
+        margin-left: 75px;
+        width: calc(100% - 75px);
+        padding: 18px 12px;
+    }
+
+    .topbar h1 {
+        font-size: 22px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+    }
+
+    .admin-profile {
+        padding: 7px;
+    }
+
+    .admin-profile div:last-child {
+        display: none;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card h2 {
+        font-size: 23px;
+    }
+
+    .search {
+        width: 100%;
+    }
+
+    .panel-header {
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">ARUNIKA</div>
+        <div class="logo-sub">BIMBINGAN & KONSELING</div>
+
+        <div class="menu-title">MENU UTAMA</div>
+
+        <nav class="menu">
+            <a href="#" class="active" onclick="showSection('dashboard', this); return false;"><span>▦</span> Dashboard</a>
+            <a href="#" onclick="showSection('pengguna', this); return false;"><span>♙</span> Data Pengguna</a>
+            <a href="#" onclick="showSection('konselor', this); return false;"><span>♧</span> Data Konselor</a>
+            <a href="#" onclick="showSection('jadwal', this); return false;"><span>▣</span> Jadwal Konsultasi</a>
+            <a href="#" onclick="showSection('artikel', this); return false;"><span>▤</span> Artikel</a>
+            <a href="#" onclick="showSection('pengaturan', this); return false;"><span>⚙</span> Pengaturan</a>
+        </nav>
+
+        <div class="logout">
+            <a href="login-admin.html" onclick="return confirm('Yakin ingin keluar?')"><span>↪</span> Logout</a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <div class="topbar">
+            <div>
+                <h1 id="pageTitle">Dashboard Admin</h1>
+                <p>Selamat datang di panel pengelolaan ARUNIKA.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Administrator</strong><br>
+                    <small>Admin ARUNIKA</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- DASHBOARD -->
+        <section class="section active" id="dashboard">
+
+            <div class="welcome">
+                <h2>Halo, Admin!</h2>
+                <p>
+                    Selamat datang di dashboard ARUNIKA.
+                    Kelola pengguna, konselor, jadwal konsultasi,
+                    dan informasi website melalui halaman ini.
+                </p>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-icon">♙</div>
+                    <p>Total Pengguna</p>
+                    <h2 id="totalPengguna">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">♧</div>
+                    <p>Total Konselor</p>
+                    <h2 id="totalKonselor">8</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">▣</div>
+                    <p>Total Konsultasi</p>
+                    <h2 id="totalJadwal">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">◷</div>
+                    <p>Menunggu Persetujuan</p>
+                    <h2 id="totalMenunggu">0</h2>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Aktivitas Terbaru</h3>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nama Pengguna</th>
+                                <th>Aktivitas</th>
+                                <th>Tanggal</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="aktivitasTerbaru">
+                            <tr>
+                                <td colspan="4">Memuat data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- PENGGUNA -->
+        <section class="section" id="pengguna">
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Data Pengguna</h3>
+                </div>
+
+                <input
+                    class="search"
+                    type="text"
+                    placeholder="Cari nama pengguna..."
+                    oninput="cariData(this, 'tabelPengguna')"
+                >
+
+                <div class="table-wrap" style="margin-top:18px">
+                    <table id="tabelPengguna">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataPengguna">
+                            <tr>
+                                <td colspan="4">Memuat data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="info-text">
+                    Data ini berasal dari pengguna yang telah mengajukan konsultasi.
+                    Pendaftaran akun pengguna belum terhubung ke database.
+                </p>
+            </div>
+        </section>
+
+        <!-- KONSELOR -->
+        <section class="section" id="konselor">
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Data Konselor</h3>
+                    <button class="btn" onclick="tambahKonselor()">+ Tambah Konselor</button>
+                </div>
+
+                <input
+                    class="search"
+                    type="text"
+                    placeholder="Cari nama konselor..."
+                    oninput="cariData(this, 'tabelKonselor')"
+                >
+
+                <div class="table-wrap" style="margin-top:18px">
+                    <table id="tabelKonselor">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Konselor</th>
+                                <th>Email</th>
+                                <th>Bidang</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Andi Pratama</td>
+                                <td>andi@email.com</td>
+                                <td>Akademik</td>
+                                <td><span class="status">Aktif</span></td>
+                                <td><button class="btn btn-delete" onclick="hapusBaris(this)">Hapus</button></td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Dewi Lestari</td>
+                                <td>dewi@email.com</td>
+                                <td>Pribadi</td>
+                                <td><span class="status">Aktif</span></td>
+                                <td><button class="btn btn-delete" onclick="hapusBaris(this)">Hapus</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="info-text">
+                    Data konselor masih berupa contoh dan belum disimpan ke database.
+                </p>
+            </div>
+        </section>
+
+        <!-- JADWAL -->
+        <section class="section" id="jadwal">
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Jadwal Konsultasi</h3>
+                </div>
+
+                <input
+                    class="search"
+                    type="text"
+                    placeholder="Cari nama pengguna..."
+                    oninput="cariData(this, 'tabelJadwal')"
+                >
+
+                <div class="table-wrap" style="margin-top:18px">
+                    <table id="tabelJadwal">
+                        <thead>
+                            <tr>
+                                <th>Pengguna</th>
+                                <th>Email</th>
+                                <th>Konselor</th>
+                                <th>Tanggal</th>
+                                <th>Metode</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataJadwal">
+                            <tr>
+                                <td colspan="6">Memuat data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="info-text">
+                    Jadwal dan status akan mengikuti data yang dikirim pengguna
+                    dan diperbarui oleh konselor.
+                </p>
+            </div>
+        </section>
+
+        <!-- ARTIKEL -->
+        <section class="section" id="artikel">
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Kelola Artikel</h3>
+                    <button class="btn" onclick="tambahArtikel()">+ Tambah Artikel</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table id="tabelArtikel">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Judul Artikel</th>
+                                <th>Kategori</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Tips Mengelola Stres Akademik</td>
+                                <td>Pendidikan</td>
+                                <td><span class="status">Terbit</span></td>
+                                <td><button class="btn btn-delete" onclick="hapusBaris(this)">Hapus</button></td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Pentingnya Mengenal Diri Sendiri</td>
+                                <td>Pengembangan Diri</td>
+                                <td><span class="status">Terbit</span></td>
+                                <td><button class="btn btn-delete" onclick="hapusBaris(this)">Hapus</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="info-text">
+                    Artikel masih dikelola secara lokal pada halaman ini.
+                </p>
+            </div>
+        </section>
+
+        <!-- PENGATURAN -->
+        <section class="section" id="pengaturan">
+            <div class="panel form-box">
+                <h3 style="margin-bottom:22px">Pengaturan Profil Admin</h3>
+
+                <div class="form-group">
+                    <label>Nama Admin</label>
+                    <input type="text" id="namaAdmin" value="Administrator">
+                </div>
+
+                <div class="form-group">
+                    <label>Email Admin</label>
+                    <input type="email" id="emailAdmin" value="admin@arunika.com">
+                </div>
+
+                <div class="form-group">
+                    <label>Deskripsi</label>
+                    <textarea id="deskripsiAdmin">Admin pengelola website ARUNIKA.</textarea>
+                </div>
+
+                <button class="btn" onclick="simpanProfil()">Simpan Perubahan</button>
+
+                <p class="info-text">
+                    Perubahan profil hanya diterapkan pada halaman ini dan belum disimpan ke database.
+                </p>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script>
+
+/* PINDAH MENU */
+function showSection(id, element) {
+    document.querySelectorAll('.section').forEach(section => {
+        section.classList.remove('active');
+    });
+
+    document.getElementById(id).classList.add('active');
+
+    document.querySelectorAll('.menu a').forEach(link => {
+        link.classList.remove('active');
+    });
+
+    element.classList.add('active');
+
+    const titles = {
+        dashboard: 'Dashboard Admin',
+        pengguna: 'Data Pengguna',
+        konselor: 'Data Konselor',
+        jadwal: 'Jadwal Konsultasi',
+        artikel: 'Kelola Artikel',
+        pengaturan: 'Pengaturan'
+    };
+
+    document.getElementById('pageTitle').textContent = titles[id];
+}
+
+
+/* FORMAT TANGGAL */
+function formatTanggal(tanggal) {
+    if (!tanggal) return '-';
+
+    const bagian = tanggal.split('-');
+
+    if (bagian.length !== 3) return tanggal;
+
+    const tahun = Number(bagian[0]);
+    const bulan = Number(bagian[1]);
+    const hari = Number(bagian[2]);
+
+    const namaBulan = [
+        'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
+        'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'
+    ];
+
+    if (!tahun || bulan < 1 || bulan > 12 || hari < 1 || hari > 31) {
+        return tanggal;
+    }
+
+    return `${hari} ${namaBulan[bulan - 1]} ${tahun}`;
+}
+
+
+/* STATUS KONSULTASI */
+function buatStatus(status) {
+    const span = document.createElement('span');
+    span.classList.add('status');
+
+    if (status === 'Menunggu') {
+        span.classList.add('pending');
+    }
+
+    if (status === 'Ditolak') {
+        span.classList.add('rejected');
+    }
+
+    span.textContent = status || 'Menunggu';
+
+    return span;
+}
+
+
+/* MEMBUAT SEL TABEL */
+function buatSel(teks) {
+    const td = document.createElement('td');
+    td.textContent = teks ?? '-';
+    return td;
+}
+
+
+/* MEMUAT DATA DARI SERVER */
+async function loadDataAdmin() {
+    try {
+        const response = await fetch('/api/konsultasi');
+
+        if (!response.ok) {
+            throw new Error('Gagal mengambil data dari server.');
+        }
+
+        const konsultasi = await response.json();
+
+        tampilkanStatistik(konsultasi);
+        tampilkanPengguna(konsultasi);
+        tampilkanJadwal(konsultasi);
+        tampilkanAktivitas(konsultasi);
+
+    } catch (error) {
+        console.error(error);
+
+        document.getElementById('aktivitasTerbaru').innerHTML =
+            '<tr><td colspan="4">Tidak dapat mengambil data. Pastikan server ARUNIKA berjalan.</td></tr>';
+
+        document.getElementById('dataPengguna').innerHTML =
+            '<tr><td colspan="4">Gagal memuat data pengguna.</td></tr>';
+
+        document.getElementById('dataJadwal').innerHTML =
+            '<tr><td colspan="6">Gagal memuat data konsultasi.</td></tr>';
+    }
+}
+
+
+/* STATISTIK */
+function tampilkanStatistik(data) {
+    const daftarEmail = new Set(
+        data.map(item => item.email).filter(Boolean)
+    );
+
+    const jumlahMenunggu = data.filter(
+        item => item.status === 'Menunggu'
+    ).length;
+
+    document.getElementById('totalPengguna').textContent = daftarEmail.size;
+    document.getElementById('totalJadwal').textContent = data.length;
+    document.getElementById('totalMenunggu').textContent = jumlahMenunggu;
+}
+
+
+/* DATA PENGGUNA */
+function tampilkanPengguna(data) {
+    const tbody = document.getElementById('dataPengguna');
+    tbody.replaceChildren();
+
+    const daftarPengguna = new Map();
+
+    data.forEach(item => {
+        if (item.email && !daftarPengguna.has(item.email)) {
+            daftarPengguna.set(item.email, item);
+        }
+    });
+
+    const pengguna = Array.from(daftarPengguna.values());
+
+    if (pengguna.length === 0) {
+        const row = document.createElement('tr');
+        const cell = buatSel('Belum ada pengguna yang mengajukan konsultasi.');
+        cell.colSpan = 4;
+        row.appendChild(cell);
+        tbody.appendChild(row);
+        return;
+    }
+
+    pengguna.forEach((item, index) => {
+        const row = document.createElement('tr');
+
+        row.appendChild(buatSel(index + 1));
+        row.appendChild(buatSel(item.nama));
+        row.appendChild(buatSel(item.email));
+
+        const statusCell = document.createElement('td');
+        statusCell.appendChild(buatStatus('Aktif'));
+        row.appendChild(statusCell);
+
+        tbody.appendChild(row);
+    });
+
+    const search = document.querySelector('#pengguna .search');
+    if (search) cariData(search, 'tabelPengguna');
+}
+
+
+/* JADWAL KONSULTASI */
+function tampilkanJadwal(data) {
+    const tbody = document.getElementById('dataJadwal');
+    tbody.replaceChildren();
+
+    if (data.length === 0) {
+        const row = document.createElement('tr');
+        const cell = buatSel('Belum ada jadwal konsultasi.');
+        cell.colSpan = 6;
+        row.appendChild(cell);
+        tbody.appendChild(row);
+        return;
+    }
+
+    const urutData = [...data].sort((a, b) => b.id - a.id);
+
+    urutData.forEach(item => {
+        const row = document.createElement('tr');
+
+        row.appendChild(buatSel(item.nama));
+        row.appendChild(buatSel(item.email));
+        row.appendChild(buatSel(item.konselor));
+        row.appendChild(buatSel(formatTanggal(item.tanggal)));
+        row.appendChild(buatSel(item.metode));
+
+        const statusCell = document.createElement('td');
+        statusCell.appendChild(buatStatus(item.status));
+        row.appendChild(statusCell);
+
+        tbody.appendChild(row);
+    });
+
+    const search = document.querySelector('#jadwal .search');
+    if (search) cariData(search, 'tabelJadwal');
+}
+
+
+/* AKTIVITAS TERBARU */
+function tampilkanAktivitas(data) {
+    const tbody = document.getElementById('aktivitasTerbaru');
+    tbody.replaceChildren();
+
+    if (data.length === 0) {
+        const row = document.createElement('tr');
+        const cell = buatSel('Belum ada aktivitas konsultasi.');
+        cell.colSpan = 4;
+        row.appendChild(cell);
+        tbody.appendChild(row);
+        return;
+    }
+
+    const terbaru = [...data]
+        .sort((a, b) => b.id - a.id)
+        .slice(0, 5);
+
+    terbaru.forEach(item => {
+        const row = document.createElement('tr');
+
+        row.appendChild(buatSel(item.nama));
+        row.appendChild(buatSel('Mengajukan konsultasi'));
+        row.appendChild(buatSel(formatTanggal(item.tanggal)));
+
+        const statusCell = document.createElement('td');
+        statusCell.appendChild(buatStatus(item.status));
+        row.appendChild(statusCell);
+
+        tbody.appendChild(row);
+    });
+}
+
+
+/* PENCARIAN TABEL */
+function cariData(input, tableId) {
+    const keyword = input.value.toLowerCase();
+
+    const rows = document.querySelectorAll(
+        '#' + tableId + ' tbody tr'
+    );
+
+    rows.forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(keyword)
+            ? ''
+            : 'none';
+    });
+}
+
+
+/* HAPUS BARIS LOKAL */
+function hapusBaris(button) {
+    if (confirm('Yakin ingin menghapus data ini?')) {
+        button.closest('tr').remove();
+    }
+}
+
+
+/* TAMBAH KONSELOR LOKAL */
+function tambahKonselor() {
+    const nama = prompt('Masukkan nama konselor:');
+    if (!nama) return;
+
+    const email = prompt('Masukkan email konselor:');
+    if (!email) return;
+
+    const bidang = prompt('Masukkan bidang konseling:');
+    if (!bidang) return;
+
+    const table = document.querySelector('#tabelKonselor tbody');
+    const nomor = table.rows.length + 1;
+
+    const row = document.createElement('tr');
+
+    [nomor, nama, email, bidang].forEach(teks => {
+        row.appendChild(buatSel(teks));
+    });
+
+    const statusCell = document.createElement('td');
+    statusCell.appendChild(buatStatus('Aktif'));
+    row.appendChild(statusCell);
+
+    const aksiCell = document.createElement('td');
+    const tombol = document.createElement('button');
+
+    tombol.className = 'btn btn-delete';
+    tombol.textContent = 'Hapus';
+    tombol.onclick = function() {
+        hapusBaris(this);
+    };
+
+    aksiCell.appendChild(tombol);
+    row.appendChild(aksiCell);
+
+    table.appendChild(row);
+
+    document.getElementById('totalKonselor').textContent =
+        Number(document.getElementById('totalKonselor').textContent) + 1;
+}
+
+
+/* TAMBAH ARTIKEL LOKAL */
+function tambahArtikel() {
+    const judul = prompt('Masukkan judul artikel:');
+    if (!judul) return;
+
+    const kategori = prompt('Masukkan kategori artikel:');
+    if (!kategori) return;
+
+    const table = document.querySelector('#tabelArtikel tbody');
+    const nomor = table.rows.length + 1;
+
+    const row = document.createElement('tr');
+
+    row.appendChild(buatSel(nomor));
+    row.appendChild(buatSel(judul));
+    row.appendChild(buatSel(kategori));
+
+    const statusCell = document.createElement('td');
+    statusCell.appendChild(buatStatus('Terbit'));
+    row.appendChild(statusCell);
+
+    const aksiCell = document.createElement('td');
+    const tombol = document.createElement('button');
+
+    tombol.className = 'btn btn-delete';
+    tombol.textContent = 'Hapus';
+    tombol.onclick = function() {
+        hapusBaris(this);
+    };
+
+    aksiCell.appendChild(tombol);
+    row.appendChild(aksiCell);
+
+    table.appendChild(row);
+}
+
+
+/* SIMPAN PROFIL */
+function simpanProfil() {
+    const nama = document.getElementById('namaAdmin').value.trim();
+    const email = document.getElementById('emailAdmin').value.trim();
+
+    if (!nama || !email) {
+        alert('Nama dan email tidak boleh kosong.');
+        return;
+    }
+
+    document.querySelector('.admin-profile strong').textContent = nama;
+    document.querySelector('.avatar').textContent =
+        nama.charAt(0).toUpperCase();
+
+    alert('Perubahan profil berhasil diterapkan pada halaman ini.');
+}
+
+
+/* JALANKAN SAAT HALAMAN DIBUKA */
+loadDataAdmin();
+
+/* PERBARUI DATA SETIAP 5 DETIK */
+setInterval(loadDataAdmin, 5000);
+
+</script>
+
+</body>
+</html>

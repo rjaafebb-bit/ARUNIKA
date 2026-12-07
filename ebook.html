@@ -1,0 +1,1175 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>E-Book | ARUNIKA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --cream: #F3EBDD;
+            --sage: #DCE5D5;
+            --olive: #596B50;
+            --dark: #3F4D38;
+            --white: #FFFEFA;
+            --muted: #7D8677;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            background: var(--cream);
+            color: var(--dark);
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.8;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: var(--sage);
+            padding: 15px 7%;
+            min-height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 3px 15px rgba(63,77,56,.07);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .logo span {
+            color: var(--olive);
+        }
+
+        .back-button {
+            color: var(--olive);
+            font-size: 13px;
+            font-weight: 700;
+            border: 1px solid var(--olive);
+            border-radius: 30px;
+            padding: 9px 18px;
+            transition: .3s;
+        }
+
+        .back-button:hover {
+            background: var(--olive);
+            color: white;
+        }
+
+        /* PROGRESS */
+
+        .progress-wrapper {
+            position: sticky;
+            top: 75px;
+            z-index: 90;
+            background: var(--white);
+            height: 5px;
+        }
+
+        .progress-bar {
+            height: 5px;
+            width: 0%;
+            background: var(--olive);
+            transition: width .15s;
+        }
+
+        /* HERO EBOOK */
+
+        .ebook-hero {
+            padding: 65px 8%;
+            background: var(--cream);
+        }
+
+        .hero-inner {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            align-items: center;
+            gap: 55px;
+        }
+
+        .book-cover {
+            min-height: 360px;
+            background: var(--olive);
+            border-radius: 8px 20px 20px 8px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 12px 14px 30px rgba(63,77,56,.18);
+            color: var(--cream);
+        }
+
+        .book-cover::before {
+            content: "";
+            position: absolute;
+            width: 230px;
+            height: 230px;
+            border: 1px solid rgba(243,235,221,.2);
+            border-radius: 50%;
+            right: -90px;
+            bottom: -65px;
+        }
+
+        .book-cover::after {
+            content: "";
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            border: 1px solid rgba(243,235,221,.2);
+            border-radius: 50%;
+            right: -55px;
+            bottom: -30px;
+        }
+
+        .cover-small {
+            font-size: 10px;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        .cover-icon {
+            font-size: 65px;
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .cover-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            line-height: 1.3;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cover-footer {
+            font-size: 11px;
+            margin-top: 22px;
+            letter-spacing: 1px;
+        }
+
+        .hero-description .eyebrow {
+            color: var(--olive);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .hero-description h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 43px;
+            line-height: 1.25;
+            margin: 13px 0;
+        }
+
+        .hero-description > p {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        .book-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .info-item {
+            background: var(--sage);
+            color: var(--olive);
+            padding: 7px 13px;
+            font-size: 11px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        .start-reading {
+            display: inline-block;
+            background: var(--olive);
+            color: white;
+            padding: 12px 22px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .start-reading:hover {
+            background: var(--dark);
+            transform: translateY(-2px);
+        }
+
+        /* LAYOUT BACA */
+
+        .reader-section {
+            padding: 65px 8% 90px;
+            background: var(--white);
+        }
+
+        .reader-layout {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            align-items: start;
+            gap: 35px;
+        }
+
+        /* DAFTAR ISI */
+
+        .toc {
+            background: var(--cream);
+            padding: 23px;
+            border-radius: 15px;
+            position: sticky;
+            top: 105px;
+        }
+
+        .toc h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            margin-bottom: 17px;
+        }
+
+        .toc a {
+            display: block;
+            font-size: 12px;
+            color: var(--muted);
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            transition: .2s;
+        }
+
+        .toc a:hover {
+            background: var(--sage);
+            color: var(--dark);
+        }
+
+        .toc a.active {
+            background: var(--sage);
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        /* KONTEN BUKU */
+
+        .reader-content {
+            background: var(--white);
+            border: 1px solid rgba(89,107,80,.12);
+            border-radius: 16px;
+            padding: 38px 42px;
+            min-width: 0;
+        }
+
+        .reader-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #E8E9E0;
+        }
+
+        .reader-toolbar span {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        .font-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .font-controls button {
+            border: 1px solid var(--sage);
+            background: var(--cream);
+            color: var(--olive);
+            padding: 5px 12px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .font-controls button:hover {
+            background: var(--sage);
+        }
+
+        .chapter {
+            margin-bottom: 45px;
+            scroll-margin-top: 110px;
+        }
+
+        .chapter-number {
+            color: var(--olive);
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        .chapter h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            line-height: 1.4;
+            margin: 9px 0 18px;
+        }
+
+        .chapter h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            margin: 22px 0 9px;
+        }
+
+        .chapter p {
+            color: #626D5D;
+            font-size: 14px;
+            line-height: 2;
+            margin-bottom: 15px;
+        }
+
+        .chapter ul,
+        .chapter ol {
+            padding-left: 23px;
+            margin-bottom: 18px;
+        }
+
+        .chapter li {
+            padding-left: 5px;
+            margin-bottom: 9px;
+            color: #626D5D;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .reading-note {
+            background: var(--sage);
+            padding: 18px 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 4px solid var(--olive);
+        }
+
+        .reading-note strong {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 13px;
+        }
+
+        .reading-note p {
+            margin: 0;
+            font-size: 13px;
+        }
+
+        .reflection-box {
+            background: var(--cream);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 22px;
+        }
+
+        .reflection-box h3 {
+            margin-top: 0;
+        }
+
+        .reflection-box p {
+            margin-bottom: 0;
+        }
+
+        .chapter-divider {
+            border: 0;
+            border-top: 1px solid #E8E9E0;
+            margin: 35px 0;
+        }
+
+        /* NAVIGASI BUKU */
+
+        .book-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 1px solid #E8E9E0;
+        }
+
+        .book-navigation a {
+            background: var(--sage);
+            color: var(--dark);
+            padding: 10px 16px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .book-navigation a:hover {
+            background: var(--olive);
+            color: white;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            background: var(--dark);
+            color: var(--cream);
+            padding: 28px 7%;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 850px) {
+            .hero-inner {
+                grid-template-columns: 230px 1fr;
+                gap: 30px;
+            }
+
+            .book-cover {
+                min-height: 320px;
+            }
+
+            .hero-description h1 {
+                font-size: 34px;
+            }
+
+            .reader-layout {
+                grid-template-columns: 210px 1fr;
+                gap: 20px;
+            }
+
+            .reader-content {
+                padding: 28px;
+            }
+        }
+
+        @media(max-width: 650px) {
+            .navbar {
+                padding: 13px 5%;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .back-button {
+                font-size: 11px;
+                padding: 8px 12px;
+            }
+
+            .ebook-hero {
+                padding: 40px 6%;
+            }
+
+            .hero-inner {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .book-cover {
+                width: 230px;
+                min-height: 300px;
+                margin: auto;
+            }
+
+            .hero-description h1 {
+                font-size: 32px;
+            }
+
+            .reader-section {
+                padding: 40px 5% 65px;
+            }
+
+            .reader-layout {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .toc {
+                position: static;
+            }
+
+            .reader-content {
+                padding: 23px 19px;
+            }
+
+            .chapter h2 {
+                font-size: 25px;
+            }
+
+            .reader-toolbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media(max-width: 380px) {
+            .book-navigation {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .book-navigation a {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+    <a href="arunika.html" class="logo">
+        ☀ <span>ARUNIKA</span>
+    </a>
+
+    <a href="arunika.html#artikel" class="back-button">
+        ← Kembali ke Dashboard
+    </a>
+</header>
+
+<div class="progress-wrapper">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<!-- HERO EBOOK -->
+
+<section class="ebook-hero">
+    <div class="hero-inner">
+
+        <div class="book-cover">
+            <div class="cover-small">ARUNIKA DIGITAL LIBRARY</div>
+
+            <div>
+                <div class="cover-icon" id="coverIcon">✿</div>
+                <h2 class="cover-title" id="coverTitle">
+                    Panduan Mengenal Diri Sendiri
+                </h2>
+            </div>
+
+            <div class="cover-footer">
+                E-BOOK EDUKASI ARUNIKA
+            </div>
+        </div>
+
+        <div class="hero-description">
+            <span class="eyebrow">RUANG PENGETAHUAN ARUNIKA</span>
+
+            <h1 id="bookTitle">
+                Panduan Mengenal Diri Sendiri
+            </h1>
+
+            <p id="bookDescription">
+                Buku digital untuk membantu kamu memahami diri,
+                mengenali potensi, dan menemukan langkah pengembangan diri.
+            </p>
+
+            <div class="book-info">
+                <span class="info-item">📖 E-Book</span>
+                <span class="info-item" id="chapterCount">3 Bab</span>
+                <span class="info-item">Bacaan Edukasi</span>
+            </div>
+
+            <a href="#mulai-baca" class="start-reading">
+                Mulai Membaca →
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- AREA MEMBACA -->
+
+<section class="reader-section" id="mulai-baca">
+
+    <div class="reader-layout">
+
+        <!-- DAFTAR ISI -->
+
+        <aside class="toc">
+            <h3>Daftar Isi</h3>
+
+            <nav id="tableOfContents">
+                <a href="#bab1" class="active">Bab 1 - Mengenal Diri</a>
+                <a href="#bab2">Bab 2 - Memahami Perasaan</a>
+                <a href="#bab3">Bab 3 - Mengembangkan Diri</a>
+            </nav>
+        </aside>
+
+        <!-- ISI BUKU -->
+
+        <main class="reader-content">
+
+            <div class="reader-toolbar">
+                <span>ARUNIKA DIGITAL READING</span>
+
+                <div class="font-controls">
+                    <button type="button" id="decreaseFont" aria-label="Perkecil tulisan">A−</button>
+                    <button type="button" id="increaseFont" aria-label="Perbesar tulisan">A+</button>
+                </div>
+            </div>
+
+            <div id="bookContent">
+
+                <!-- KONTEN BUKU AKAN DIISI JAVASCRIPT -->
+
+            </div>
+
+            <div class="book-navigation">
+                <a href="arunika.html#artikel">← Kembali ke E-book</a>
+                <a href="#mulai-baca">Kembali ke Atas ↑</a>
+            </div>
+
+        </main>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+    © 2026 ARUNIKA — Ruang untuk didengar dan dipahami.
+</footer>
+
+
+<script>
+
+// =====================================
+// DATA E-BOOK
+// =====================================
+
+const daftarBuku = {
+
+    "mengenal-diri": {
+        judul: "Panduan Mengenal Diri Sendiri",
+        deskripsi: "Bacaan untuk membantu kamu memahami minat, nilai, perasaan, kekuatan, dan potensi diri secara bertahap.",
+        ikon: "✿",
+
+        bab: [
+
+            {
+                judul: "Apa Itu Mengenal Diri Sendiri?",
+                isi: `
+                    <p>
+                        Mengenal diri sendiri merupakan proses memahami
+                        siapa diri kita, apa yang kita sukai, bagaimana
+                        kita berpikir, serta hal-hal yang penting dalam
+                        kehidupan kita.
+                    </p>
+
+                    <p>
+                        Setiap orang memiliki karakter, minat, pengalaman,
+                        dan kemampuan yang berbeda. Karena itu, mengenal
+                        diri tidak perlu dilakukan dengan membandingkan
+                        diri dengan orang lain.
+                    </p>
+
+                    <h3>Mengapa Mengenal Diri Itu Penting?</h3>
+
+                    <p>
+                        Dengan mengenal diri sendiri, kita dapat lebih
+                        memahami kebutuhan, mempertimbangkan pilihan,
+                        serta menentukan tujuan yang sesuai dengan
+                        kemampuan dan nilai yang kita miliki.
+                    </p>
+
+                    <ul>
+                        <li>Membantu memahami kelebihan dan hal yang masih ingin dipelajari.</li>
+                        <li>Mengenali minat dan kegiatan yang disukai.</li>
+                        <li>Membantu mengambil keputusan secara lebih sadar.</li>
+                        <li>Membangun pemahaman yang lebih baik terhadap diri sendiri.</li>
+                    </ul>
+
+                    <div class="reading-note">
+                        <strong>Catatan Penting</strong>
+                        <p>
+                            Mengenal diri bukan berarti harus mengetahui
+                            semua jawaban tentang diri kita sekarang.
+                            Proses ini dapat terus berkembang seiring
+                            bertambahnya pengalaman.
+                        </p>
+                    </div>
+                `
+            },
+
+            {
+                judul: "Mengenali Minat, Kekuatan, dan Perasaan",
+                isi: `
+                    <p>
+                        Salah satu cara memahami diri adalah dengan
+                        memperhatikan hal-hal yang membuat kita tertarik,
+                        kegiatan yang terasa menyenangkan, dan kemampuan
+                        yang ingin terus dikembangkan.
+                    </p>
+
+                    <h3>1. Mengenali Minat</h3>
+
+                    <p>
+                        Minat merupakan ketertarikan terhadap suatu
+                        kegiatan atau bidang tertentu. Contohnya,
+                        seseorang mungkin menyukai kegiatan menggambar,
+                        menulis, berolahraga, mempelajari teknologi,
+                        atau membantu orang lain.
+                    </p>
+
+                    <h3>2. Mengenali Kekuatan</h3>
+
+                    <p>
+                        Kekuatan tidak hanya berkaitan dengan kemampuan
+                        akademik. Kemampuan mendengarkan, bekerja sama,
+                        berpikir kreatif, dan mengatur kegiatan juga
+                        merupakan hal yang dapat dikembangkan.
+                    </p>
+
+                    <h3>3. Mengenali Perasaan</h3>
+
+                    <p>
+                        Perasaan dapat memberikan informasi mengenai
+                        pengalaman yang sedang kita hadapi. Belajar
+                        mengenali dan menyebutkan perasaan dapat membantu
+                        kita memahami kebutuhan diri.
+                    </p>
+
+                    <div class="reading-note">
+                        <strong>Ingat!</strong>
+                        <p>
+                            Tidak semua hal harus langsung dikuasai.
+                            Kemampuan dapat berkembang melalui latihan,
+                            pengalaman, dan dukungan yang tepat.
+                        </p>
+                    </div>
+                `
+            },
+
+            {
+                judul: "Membuat Langkah Pengembangan Diri",
+                isi: `
+                    <p>
+                        Setelah mulai memahami minat dan kekuatan diri,
+                        kita dapat menentukan langkah kecil untuk
+                        mengembangkan diri.
+                    </p>
+
+                    <h3>Mulai dengan Pertanyaan Sederhana</h3>
+
+                    <ul>
+                        <li>Kegiatan apa yang paling saya sukai?</li>
+                        <li>Hal apa yang ingin saya pelajari?</li>
+                        <li>Kemampuan apa yang ingin saya kembangkan?</li>
+                        <li>Dukungan apa yang dapat membantu saya?</li>
+                    </ul>
+
+                    <h3>Membuat Tujuan yang Realistis</h3>
+
+                    <p>
+                        Tujuan tidak harus besar. Kamu dapat memulai
+                        dengan membaca beberapa halaman buku,
+                        mempelajari keterampilan baru, atau mencoba
+                        kegiatan yang selama ini menarik perhatianmu.
+                    </p>
+
+                    <div class="reflection-box">
+                        <h3>Refleksi Diri</h3>
+                        <p>
+                            Luangkan waktu untuk menuliskan tiga hal
+                            yang kamu sukai, satu kemampuan yang ingin
+                            dikembangkan, dan satu langkah kecil yang
+                            ingin kamu coba.
+                        </p>
+                    </div>
+
+                    <div class="reading-note">
+                        <strong>Penutup Buku</strong>
+                        <p>
+                            Mengenal diri adalah perjalanan yang
+                            berlangsung secara bertahap. Berikan
+                            kesempatan kepada diri sendiri untuk
+                            belajar, berubah, dan berkembang.
+                        </p>
+                    </div>
+                `
+            }
+
+        ]
+    },
+
+
+    "mengelola-emosi": {
+        judul: "Mengelola Emosi dengan Bijak",
+        deskripsi: "Panduan edukasi untuk mengenali emosi, memahami respons diri, serta mempelajari cara berkomunikasi dengan lebih baik.",
+        ikon: "♡",
+
+        bab: [
+
+            {
+                judul: "Memahami Apa Itu Emosi",
+                isi: `
+                    <p>
+                        Emosi merupakan bagian alami dari pengalaman
+                        manusia. Kita dapat merasakan senang, sedih,
+                        kecewa, takut, marah, tenang, dan berbagai
+                        perasaan lainnya.
+                    </p>
+
+                    <p>
+                        Tidak ada kewajiban untuk selalu merasa bahagia.
+                        Setiap perasaan dapat muncul sebagai respons
+                        terhadap pengalaman atau situasi tertentu.
+                    </p>
+
+                    <h3>Mengapa Kita Perlu Mengenali Emosi?</h3>
+
+                    <p>
+                        Mengenali emosi dapat membantu kita memahami
+                        apa yang sedang terjadi, apa yang kita butuhkan,
+                        dan bagaimana merespons situasi dengan lebih
+                        bijak.
+                    </p>
+
+                    <ul>
+                        <li>Memahami perasaan yang sedang dialami.</li>
+                        <li>Mengenali situasi yang memengaruhi suasana hati.</li>
+                        <li>Memikirkan respons sebelum mengambil tindakan.</li>
+                        <li>Mengomunikasikan kebutuhan dengan lebih jelas.</li>
+                    </ul>
+
+                    <div class="reading-note">
+                        <strong>Ingat!</strong>
+                        <p>
+                            Memiliki perasaan tertentu bukan berarti
+                            kamu melakukan kesalahan. Kamu bisa belajar
+                            memahami perasaan tersebut secara bertahap.
+                        </p>
+                    </div>
+                `
+            },
+
+            {
+                judul: "Mengenali dan Memahami Perasaan",
+                isi: `
+                    <p>
+                        Terkadang kita merasakan sesuatu tetapi sulit
+                        menjelaskan apa yang sebenarnya terjadi.
+                        Oleh karena itu, penting untuk memberi waktu
+                        kepada diri sendiri untuk memahami perasaan.
+                    </p>
+
+                    <h3>Langkah Sederhana Mengenali Emosi</h3>
+
+                    <ol>
+                        <li>Berhenti sejenak dari kegiatan yang sedang dilakukan.</li>
+                        <li>Coba beri nama pada perasaan yang muncul.</li>
+                        <li>Perhatikan situasi yang mungkin memengaruhi perasaan.</li>
+                        <li>Kenali hal yang sedang kamu butuhkan.</li>
+                    </ol>
+
+                    <h3>Belajar Memberi Jeda</h3>
+
+                    <p>
+                        Ketika menghadapi situasi yang membuat tidak
+                        nyaman, kita dapat mengambil jeda sejenak,
+                        duduk di tempat yang nyaman, dan mengatur
+                        pernapasan secara perlahan.
+                    </p>
+
+                    <p>
+                        Jeda memberikan kesempatan untuk menyusun
+                        pikiran sebelum merespons suatu keadaan.
+                    </p>
+
+                    <div class="reading-note">
+                        <strong>Contoh</strong>
+                        <p>
+                            Saat merasa kecewa karena suatu kejadian,
+                            kamu dapat mengatakan kepada diri sendiri:
+                            "Aku sedang kecewa. Aku perlu waktu untuk
+                            memahami apa yang terjadi."
+                        </p>
+                    </div>
+                `
+            },
+
+            {
+                judul: "Membangun Respons yang Lebih Bijak",
+                isi: `
+                    <p>
+                        Mengelola emosi bukan berarti menyembunyikan
+                        atau menghilangkan semua perasaan. Tujuannya
+                        adalah belajar memilih cara merespons yang
+                        lebih tepat dan tidak merugikan diri sendiri
+                        maupun orang lain.
+                    </p>
+
+                    <h3>Berkomunikasi dengan Baik</h3>
+
+                    <p>
+                        Ketika ingin menyampaikan perasaan, cobalah
+                        menggunakan kalimat yang menjelaskan pengalaman
+                        diri sendiri.
+                    </p>
+
+                    <ul>
+                        <li>"Aku merasa kurang nyaman dengan kejadian tadi."</li>
+                        <li>"Aku ingin menjelaskan apa yang sedang aku rasakan."</li>
+                        <li>"Aku membutuhkan waktu untuk memikirkan hal ini."</li>
+                    </ul>
+
+                    <h3>Mencari Dukungan</h3>
+
+                    <p>
+                        Kita tidak harus memahami semua hal sendirian.
+                        Berbicara dengan orang yang dipercaya, keluarga,
+                        guru, atau konselor dapat membantu kita
+                        mendapatkan sudut pandang dan dukungan.
+                    </p>
+
+                    <div class="reflection-box">
+                        <h3>Refleksi Diri</h3>
+                        <p>
+                            Pikirkan satu situasi yang membuatmu
+                            merasakan emosi tertentu. Apa yang kamu
+                            rasakan? Apa yang kamu butuhkan? Respons
+                            seperti apa yang ingin kamu coba berikutnya?
+                        </p>
+                    </div>
+
+                    <div class="reading-note">
+                        <strong>Penutup Buku</strong>
+                        <p>
+                            Mengelola emosi adalah keterampilan yang
+                            dapat dipelajari. Beri dirimu kesempatan
+                            untuk berlatih dan mencari dukungan ketika
+                            membutuhkannya.
+                        </p>
+                    </div>
+                `
+            }
+
+        ]
+    }
+
+};
+
+
+// =====================================
+// MENAMPILKAN BUKU SESUAI PILIHAN
+// =====================================
+
+const parameter = new URLSearchParams(window.location.search);
+
+const idBuku = parameter.get("buku") || "mengenal-diri";
+
+const buku = daftarBuku[idBuku] || daftarBuku["mengenal-diri"];
+
+document.title = buku.judul + " | ARUNIKA";
+
+document.getElementById("bookTitle").textContent = buku.judul;
+document.getElementById("coverTitle").textContent = buku.judul;
+document.getElementById("coverIcon").textContent = buku.ikon;
+document.getElementById("bookDescription").textContent = buku.deskripsi;
+document.getElementById("chapterCount").textContent = buku.bab.length + " Bab";
+
+
+// =====================================
+// MEMBUAT DAFTAR ISI DAN KONTEN BAB
+// =====================================
+
+const daftarIsi = document.getElementById("tableOfContents");
+const kontenBuku = document.getElementById("bookContent");
+
+daftarIsi.replaceChildren();
+kontenBuku.replaceChildren();
+
+buku.bab.forEach(function(bab, index) {
+
+    const nomorBab = index + 1;
+    const idBab = "bab" + nomorBab;
+
+    // Membuat tautan daftar isi
+    const link = document.createElement("a");
+
+    link.href = "#" + idBab;
+    link.textContent = "Bab " + nomorBab + " - " + bab.judul;
+    
+    if (index === 0) {
+        link.classList.add("active");
+    }
+
+    daftarIsi.appendChild(link);
+
+    // Membuat bagian bab
+    const section = document.createElement("section");
+
+    section.className = "chapter";
+    section.id = idBab;
+
+    section.innerHTML = `
+        <span class="chapter-number">
+            BAB ${String(nomorBab).padStart(2, "0")}
+        </span>
+
+        <h2>${bab.judul}</h2>
+
+        ${bab.isi}
+    `;
+
+    kontenBuku.appendChild(section);
+
+    // Garis pemisah
+    if (index < buku.bab.length - 1) {
+        const divider = document.createElement("hr");
+
+        divider.className = "chapter-divider";
+
+        kontenBuku.appendChild(divider);
+    }
+
+});
+
+
+// =====================================
+// UKURAN TULISAN
+// =====================================
+
+let ukuranTulisan = 14;
+
+const paragrafBuku = document.querySelectorAll(
+    ".chapter p, .chapter li"
+);
+
+function ubahUkuranTulisan() {
+    paragrafBuku.forEach(function(elemen) {
+        elemen.style.fontSize = ukuranTulisan + "px";
+    });
+}
+
+document.getElementById("increaseFont").addEventListener(
+    "click",
+    function() {
+        if (ukuranTulisan < 20) {
+            ukuranTulisan += 1;
+            ubahUkuranTulisan();
+        }
+    }
+);
+
+document.getElementById("decreaseFont").addEventListener(
+    "click",
+    function() {
+        if (ukuranTulisan > 12) {
+            ukuranTulisan -= 1;
+            ubahUkuranTulisan();
+        }
+    }
+);
+
+
+// =====================================
+// PROGRES MEMBACA
+// =====================================
+
+function perbaruiProgres() {
+    const tinggiDokumen =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+    const posisi =
+        window.scrollY;
+
+    let persentase = 0;
+
+    if (tinggiDokumen > 0) {
+        persentase = (posisi / tinggiDokumen) * 100;
+    }
+
+    document.getElementById("progressBar").style.width =
+        Math.min(100, Math.max(0, persentase)) + "%";
+}
+
+window.addEventListener("scroll", perbaruiProgres);
+window.addEventListener("resize", perbaruiProgres);
+
+
+// =====================================
+// AKTIFKAN DAFTAR ISI SESUAI BAB
+// =====================================
+
+const semuaBab = document.querySelectorAll(".chapter");
+const semuaLink = daftarIsi.querySelectorAll("a");
+
+const pengamatBab = new IntersectionObserver(function(entries) {
+
+    entries.forEach(function(entry) {
+
+        if (entry.isIntersecting) {
+
+            semuaLink.forEach(function(link) {
+                link.classList.remove("active");
+            });
+
+            const linkAktif = daftarIsi.querySelector(
+                'a[href="#' + entry.target.id + '"]'
+            );
+
+            if (linkAktif) {
+                linkAktif.classList.add("active");
+            }
+
+        }
+
+    });
+
+}, {
+    rootMargin: "-20% 0px -65% 0px"
+});
+
+semuaBab.forEach(function(bab) {
+    pengamatBab.observe(bab);
+});
+
+perbaruiProgres();
+
+</script>
+
+</body>
+</html>

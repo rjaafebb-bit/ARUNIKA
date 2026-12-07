@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Pengguna | ARUNIKA</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #F3EBDD;
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            background: #FFFFFF;
+            padding: 40px 35px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            text-align: center;
+            color: #596B50;
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            margin-bottom: 8px;
+        }
+
+        .tagline {
+            text-align: center;
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 35px;
+        }
+
+        h2 {
+            color: #3F4D38;
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        label {
+            display: block;
+            color: #444;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            margin-bottom: 20px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #596B50;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #596B50;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #3F4D38;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .message {
+            text-align: center;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 13px;
+            color: #777;
+        }
+
+        .register-link a {
+            color: #596B50;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #888;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .back-link:hover,
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="logo">ARUNIKA</div>
+
+        <p class="tagline">
+            Ruang untuk didengar dan dipahami.
+        </p>
+
+        <h2>Selamat Datang!</h2>
+
+        <p class="description">
+            Silakan masuk menggunakan akun ARUNIKA yang telah kamu daftarkan.
+        </p>
+
+        <form id="loginForm">
+
+            <label for="email">Email</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Masukkan email kamu"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Masukkan password"
+                required
+            >
+
+            <button type="submit" id="loginBtn">
+                Masuk Sekarang
+            </button>
+
+            <p class="message" id="pesan"></p>
+
+        </form>
+
+        <div class="register-link">
+            Belum memiliki akun?
+            <a href="register-user.html">Daftar Sekarang</a>
+        </div>
+
+        <a href="login.html" class="back-link">
+            ← Kembali ke pilihan peran
+        </a>
+
+    </div>
+
+    <script>
+        const form = document.getElementById("loginForm");
+        const pesan = document.getElementById("pesan");
+        const tombol = document.getElementById("loginBtn");
+
+        form.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            tombol.disabled = true;
+            tombol.textContent = "Memeriksa...";
+            pesan.textContent = "";
+
+            try {
+                const response = await fetch("/api/login-user", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+                });
+
+                const hasil = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        hasil.pesan || "Email atau password salah."
+                    );
+                }
+
+                // Mengambil nama dari struktur data server.js
+                const namaPengguna = hasil.pengguna?.nama;
+                const emailPengguna = hasil.pengguna?.email;
+
+                if (!namaPengguna) {
+                    throw new Error(
+                        "Nama akun tidak ditemukan. Periksa data server."
+                    );
+                }
+
+                // Simpan data akun untuk dashboard
+                sessionStorage.setItem(
+                    "namaPengguna",
+                    namaPengguna
+                );
+
+                sessionStorage.setItem(
+                    "emailPengguna",
+                    emailPengguna || email
+                );
+
+                pesan.style.color = "green";
+                pesan.textContent =
+                    "Login berhasil! Mengalihkan halaman...";
+
+                setTimeout(function() {
+                    window.location.href = "arunika.html";
+                }, 1000);
+
+            } catch (error) {
+                pesan.style.color = "red";
+                pesan.textContent = error.message;
+
+            } finally {
+                tombol.disabled = false;
+                tombol.textContent = "Masuk Sekarang";
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Saya | ARUNIKA</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --cream: #F3EBDD;
+            --sage: #596B50;
+            --pale: #DCE5D5;
+            --olive: #3F5038;
+            --white: #FFFEFA;
+            --text: #354132;
+            --muted: #7D8677;
+            --border: #E5E5D9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+        }
+
+        .navbar {
+            background: var(--white);
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 15px rgba(63,80,56,.06);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 700;
+            color: var(--sage);
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: var(--sage);
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            color: var(--olive);
+        }
+
+        .heading p {
+            color: var(--muted);
+            margin-top: 7px;
+        }
+
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 22px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 18px;
+            padding: 27px;
+            box-shadow: 0 5px 20px rgba(63,80,56,.05);
+        }
+
+        .photo-card {
+            text-align: center;
+            height: fit-content;
+        }
+
+        .avatar {
+            width: 125px;
+            height: 125px;
+            border-radius: 50%;
+            background: var(--pale);
+            color: var(--sage);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 45px;
+            font-weight: 700;
+            margin: 0 auto 18px;
+            overflow: hidden;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-card h3 {
+            font-size: 19px;
+            margin-bottom: 5px;
+        }
+
+        .photo-card p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .upload-btn {
+            display: inline-block;
+            background: var(--pale);
+            color: var(--olive);
+            padding: 10px 18px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .upload-btn input {
+            display: none;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--olive);
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            outline: none;
+            font-family: inherit;
+            font-size: 14px;
+            background: #FFFEFA;
+        }
+
+        .form-group input:focus {
+            border-color: var(--sage);
+        }
+
+        .form-group input:disabled {
+            background: #F4F4EF;
+            color: var(--muted);
+        }
+
+        .save-btn {
+            background: var(--sage);
+            color: white;
+            border: none;
+            padding: 13px 23px;
+            border-radius: 9px;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .save-btn:hover {
+            background: var(--olive);
+        }
+
+        .password-card {
+            margin-top: 22px;
+        }
+
+        .note {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 12px;
+            line-height: 1.6;
+        }
+
+        .message {
+            margin-top: 14px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+            .profile-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .heading h1 {
+                font-size: 28px;
+            }
+
+            .container {
+                margin-top: 25px;
+            }
+
+            .navbar {
+                padding: 16px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">☀ ARUNIKA</div>
+        <a href="arunika.html" class="back-link">← Kembali ke Dashboard</a>
+    </nav>
+
+    <main class="container">
+
+        <div class="heading">
+            <h1>Profil Saya</h1>
+            <p>Kelola informasi akun dan identitas diri kamu di ARUNIKA.</p>
+        </div>
+
+        <div class="profile-layout">
+
+            <aside class="card photo-card">
+                <div class="avatar" id="avatarPreview">U</div>
+
+                <h3 id="namaTampilan">Pengguna</h3>
+                <p>Pengguna ARUNIKA</p>
+
+                <label class="upload-btn">
+                    Unggah Foto
+                    <input type="file" id="fotoProfil" accept="image/*">
+                </label>
+            </aside>
+
+            <section class="card">
+                <h2 class="section-title">Informasi Pribadi</h2>
+
+                <form id="formProfil">
+                    <div class="form-group">
+                        <label for="nama">Nama Lengkap</label>
+                        <input type="text" id="nama" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Alamat Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+
+                    <button type="submit" class="save-btn">
+                        Simpan Perubahan
+                    </button>
+
+                    <p class="message" id="pesanProfil"></p>
+                </form>
+            </section>
+
+        </div>
+
+        <section class="card password-card">
+            <h2 class="section-title">Keamanan Akun</h2>
+
+            <form id="formPassword">
+                <div class="form-group">
+                    <label for="passwordLama">Password Lama</label>
+                    <input type="password" id="passwordLama" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="passwordBaru">Password Baru</label>
+                    <input type="password" id="passwordBaru" minlength="6" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="konfirmasiPassword">Konfirmasi Password Baru</label>
+                    <input type="password" id="konfirmasiPassword" minlength="6" required>
+                </div>
+
+                <button type="submit" class="save-btn">
+                    Ubah Password
+                </button>
+
+                <p class="message" id="pesanPassword"></p>
+                <p class="note">
+                    Perubahan password membutuhkan koneksi ke sistem akun di server.
+                    Jangan gunakan formulir ini untuk menyimpan password secara langsung di browser.
+                </p>
+            </form>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        © 2026 ARUNIKA — Ruang untuk didengar dan dipahami.
+    </footer>
+
+    <script>
+        // Ambil data akun yang sedang login
+        const namaAwal = sessionStorage.getItem("namaPengguna");
+        const emailAwal = sessionStorage.getItem("emailPengguna");
+
+        if (!namaAwal || !emailAwal) {
+            window.location.replace("login-user.html");
+        }
+
+        const namaInput = document.getElementById("nama");
+        const emailInput = document.getElementById("email");
+        const avatar = document.getElementById("avatarPreview");
+        const namaTampilan = document.getElementById("namaTampilan");
+
+        namaInput.value = namaAwal || "";
+        emailInput.value = emailAwal || "";
+
+        // Memuat foto profil yang tersimpan di browser
+        const fotoTersimpan = localStorage.getItem("fotoProfil_" + emailAwal);
+
+        if (fotoTersimpan) {
+            avatar.innerHTML = `<img src="${fotoTersimpan}" alt="Foto profil">`;
+        } else {
+            avatar.textContent = (namaAwal || "U").charAt(0).toUpperCase();
+        }
+
+        // Preview foto profil
+        document.getElementById("fotoProfil").addEventListener("change", function () {
+            const file = this.files[0];
+
+            if (!file) return;
+
+            if (!file.type.startsWith("image/")) {
+                alert("Silakan pilih file gambar.");
+                return;
+            }
+
+            if (file.size > 2 * 1024 * 1024) {
+                alert("Ukuran foto maksimal 2 MB.");
+                return;
+            }
+
+            const reader = new FileReader();
+
+            reader.onload = function (event) {
+                avatar.innerHTML = `<img src="${event.target.result}" alt="Foto profil">`;
+                localStorage.setItem(
+                    "fotoProfil_" + emailAwal,
+                    event.target.result
+                );
+            };
+
+            reader.readAsDataURL(file);
+        });
+
+        // Simpan perubahan nama dan email pada sesi browser
+        document.getElementById("formProfil").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const namaBaru = namaInput.value.trim();
+            const emailBaru = emailInput.value.trim().toLowerCase();
+
+            if (!namaBaru || !emailBaru) {
+                alert("Nama dan email wajib diisi.");
+                return;
+            }
+
+            sessionStorage.setItem("namaPengguna", namaBaru);
+            sessionStorage.setItem("emailPengguna", emailBaru);
+
+            namaTampilan.textContent = namaBaru;
+
+            if (!localStorage.getItem("fotoProfil_" + emailAwal)) {
+                avatar.textContent = namaBaru.charAt(0).toUpperCase();
+            }
+
+            document.getElementById("pesanProfil").textContent =
+                "Perubahan tersimpan pada sesi browser.";
+
+            document.getElementById("pesanProfil").style.color = "#596B50";
+        });
+
+        // Form password menunggu endpoint perubahan password di server
+        document.getElementById("formPassword").addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const lama = document.getElementById("passwordLama").value;
+            const baru = document.getElementById("passwordBaru").value;
+            const konfirmasi = document.getElementById("konfirmasiPassword").value;
+            const pesan = document.getElementById("pesanPassword");
+
+            if (baru !== konfirmasi) {
+                pesan.textContent = "Konfirmasi password tidak sama.";
+                pesan.style.color = "#B54747";
+                return;
+            }
+
+            if (baru.length < 6) {
+                pesan.textContent = "Password baru minimal 6 karakter.";
+                pesan.style.color = "#B54747";
+                return;
+            }
+
+            try {
+                const response = await fetch("/api/update-password", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        email: sessionStorage.getItem("emailPengguna"),
+                        passwordLama: lama,
+                        passwordBaru: baru
+                    })
+                });
+
+                const hasil = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(hasil.pesan || "Gagal mengubah password.");
+                }
+
+                pesan.textContent = hasil.pesan || "Password berhasil diperbarui.";
+                pesan.style.color = "#596B50";
+                this.reset();
+
+            } catch (error) {
+                pesan.textContent = error.message.includes("404")
+                    ? "Fitur perubahan password belum dihubungkan ke server."
+                    : error.message;
+
+                pesan.style.color = "#B54747";
+            }
+        });
+    </script>
+
+</body>
+</html>

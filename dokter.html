@@ -1,0 +1,1920 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARUNIKA | Dashboard Konselor</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --cream: #F3EBDD;
+    --olive: #596B50;
+    --sage: #DCE5D5;
+    --dark: #3F4D38;
+    --white: #FFFFFF;
+    --border: rgba(89,107,80,.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 255px;
+    background: var(--dark);
+    color: var(--cream);
+    padding: 28px 18px;
+    position: fixed;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+    overflow-y: auto;
+}
+
+.brand {
+    padding: 0 12px 30px;
+    border-bottom: 1px solid rgba(243,235,221,.2);
+}
+
+.brand h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    letter-spacing: 2px;
+}
+
+.brand p {
+    font-size: 10px;
+    opacity: .7;
+    letter-spacing: 1px;
+}
+
+.menu-title {
+    font-size: 10px;
+    opacity: .55;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 27px 12px 12px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.sidebar nav button {
+    border: none;
+    background: transparent;
+    color: var(--cream);
+    text-align: left;
+    padding: 13px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.sidebar nav button:hover,
+.sidebar nav button.active {
+    background: var(--sage);
+    color: var(--dark);
+    font-weight: 700;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+.logout {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid rgba(243,235,221,.3);
+    background: transparent;
+    color: var(--cream);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.logout:hover {
+    background: var(--olive);
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 255px;
+    width: calc(100% - 255px);
+    min-width: 0;
+}
+
+.topbar {
+    background: var(--sage);
+    min-height: 75px;
+    padding: 15px 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.topbar h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+}
+
+.doctor-mini {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    background: var(--olive);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+}
+
+.content {
+    padding: 35px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.welcome {
+    margin-bottom: 27px;
+}
+
+.welcome small {
+    color: var(--olive);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.welcome h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin: 7px 0;
+}
+
+.welcome p {
+    color: var(--olive);
+    font-size: 13px;
+}
+
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    background: var(--sage);
+    padding: 22px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+}
+
+.stat-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--cream);
+    color: var(--olive);
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.stat-card h2 {
+    font-size: 27px;
+    color: var(--dark);
+}
+
+.stat-card p {
+    font-size: 11px;
+    color: var(--olive);
+    margin-top: 4px;
+}
+
+/* CARD */
+
+.card {
+    background: var(--sage);
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    margin-bottom: 23px;
+}
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.card-heading h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+}
+
+.card-heading button {
+    border: none;
+    background: transparent;
+    color: var(--olive);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* TABLE */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+th {
+    text-align: left;
+    color: var(--olive);
+    font-size: 11px;
+    padding: 13px 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    padding: 15px 10px;
+    font-size: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: var(--cream);
+    color: var(--olive);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.status.done {
+    background: var(--dark);
+    color: white;
+}
+
+.status.rejected {
+    background: #ead6cf;
+    color: #805044;
+}
+
+.status.processing {
+    background: #e8e0c7;
+    color: #705d2d;
+}
+
+/* BUTTONS */
+
+.btn {
+    padding: 9px 15px;
+    border: none;
+    border-radius: 8px;
+    background: var(--olive);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn:hover {
+    background: var(--dark);
+}
+
+.btn-light {
+    background: var(--cream);
+    color: var(--dark);
+    border: 1px solid var(--border);
+}
+
+.btn-danger {
+    background: #805044;
+}
+
+.btn-success {
+    background: #506947;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+/* PAGE TITLE */
+
+.page-title {
+    margin-bottom: 25px;
+}
+
+.page-title h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    margin-bottom: 6px;
+}
+
+.page-title p {
+    color: var(--olive);
+    font-size: 13px;
+}
+
+/* PROFILE */
+
+.profile-box {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 25px;
+}
+
+.profile-avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: var(--cream);
+    color: var(--olive);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 36px;
+}
+
+.profile-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+}
+
+.profile-box p {
+    color: var(--olive);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* FORM PROFIL */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 18px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    color: var(--dark);
+    font-size: 12px;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+/* RUANG CERITA */
+
+.story-item {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.story-item:last-child {
+    margin-bottom: 0;
+}
+
+.story-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 13px;
+}
+
+.story-top h4 {
+    font-size: 15px;
+}
+
+.story-category {
+    display: inline-block;
+    color: var(--olive);
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+.story-message {
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 15px 0;
+}
+
+.story-meta {
+    color: var(--olive);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.story-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.story-divider {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 15px 0;
+}
+
+/* FORM BALASAN */
+
+.reply-form {
+    margin-top: 20px;
+    padding: 18px;
+    background: var(--sage);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.reply-form h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: var(--dark);
+    margin-bottom: 7px;
+}
+
+.reply-form > p {
+    color: var(--olive);
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+.reply-form textarea {
+    width: 100%;
+    min-height: 110px;
+    resize: vertical;
+    border: 1px solid var(--border);
+    outline: none;
+    border-radius: 9px;
+    padding: 12px;
+    background: var(--cream);
+    color: var(--dark);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.reply-form textarea:focus {
+    border-color: var(--olive);
+    box-shadow: 0 0 0 3px rgba(89,107,80,.08);
+}
+
+.reply-form textarea::placeholder {
+    color: #829078;
+}
+
+.reply-form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.reply-counter {
+    color: var(--olive);
+    font-size: 10px;
+}
+
+.reply-preview {
+    background: var(--sage);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 15px;
+    border-left: 3px solid var(--olive);
+}
+
+.reply-preview strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.reply-preview p {
+    color: var(--dark);
+    font-size: 12px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.reply-preview small {
+    display: block;
+    color: var(--olive);
+    font-size: 10px;
+    margin-top: 9px;
+}
+
+/* EMPTY / FOOTER */
+
+.empty {
+    text-align: center;
+    color: var(--olive);
+    padding: 30px 10px;
+    font-size: 13px;
+}
+
+.footer {
+    padding: 20px 35px;
+    color: var(--olive);
+    font-size: 11px;
+    text-align: center;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1050px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 750px) {
+    .sidebar {
+        width: 75px;
+        padding: 20px 9px;
+    }
+
+    .brand {
+        padding: 0 0 20px;
+        text-align: center;
+    }
+
+    .brand h2 {
+        font-size: 13px;
+        letter-spacing: 0;
+    }
+
+    .brand p,
+    .menu-title,
+    .sidebar nav button span,
+    .logout span {
+        display: none;
+    }
+
+    .sidebar nav button {
+        text-align: center;
+        padding: 13px 5px;
+        font-size: 17px;
+    }
+
+    .logout {
+        font-size: 17px;
+        padding: 10px 5px;
+    }
+
+    .main {
+        margin-left: 75px;
+        width: calc(100% - 75px);
+    }
+
+    .topbar {
+        padding: 15px;
+    }
+
+    .topbar h3 {
+        font-size: 16px;
+    }
+
+    .doctor-mini {
+        font-size: 10px;
+    }
+
+    .content {
+        padding: 20px 14px;
+    }
+
+    .welcome h1 {
+        font-size: 25px;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .story-item {
+        padding: 15px;
+    }
+
+    .reply-form {
+        padding: 13px;
+    }
+}
+
+@media(max-width: 420px) {
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .stat-card h2 {
+        font-size: 22px;
+    }
+
+    .doctor-mini > div:last-child {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <h2>ARUNIKA</h2>
+        <p>RUANG CERITA & KONSULTASI</p>
+    </div>
+
+    <div class="menu-title">MENU UTAMA</div>
+
+    <nav>
+        <button class="active" onclick="showPage('dashboard', this)">
+            🏠 <span>Dashboard</span>
+        </button>
+
+        <button onclick="showPage('jadwal', this)">
+            📅 <span>Jadwal Konsultasi</span>
+        </button>
+
+        <button onclick="showPage('cerita', this)">
+            ✉️ <span>Ruang Cerita</span>
+        </button>
+
+        <button onclick="showPage('pasien', this)">
+            👥 <span>Data Pasien</span>
+        </button>
+
+        <button onclick="showPage('riwayat', this)">
+            📋 <span>Riwayat Konsultasi</span>
+        </button>
+
+        <button onclick="showPage('profil', this)">
+            👤 <span>Profil Konselor</span>
+        </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <button class="logout" onclick="logout()">
+            ↪ <span>Keluar</span>
+        </button>
+    </div>
+
+</aside>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<header class="topbar">
+    <h3 id="pageHeading">Dashboard</h3>
+
+    <div class="doctor-mini">
+        <div class="avatar">DR</div>
+        <div>
+            <div id="headerName">Dr. Andi Pratama</div>
+            <small>Konselor ARUNIKA</small>
+        </div>
+    </div>
+</header>
+
+<main class="content">
+
+<!-- DASHBOARD -->
+
+<section class="page active" id="dashboard">
+
+    <div class="welcome">
+        <small>SELAMAT DATANG DI ARUNIKA</small>
+        <h1>Halo, <span id="welcomeName">Dr. Andi Pratama</span> 👋</h1>
+        <p>Berikut ringkasan aktivitas konsultasi Anda.</p>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <h2 id="totalPasien">0</h2>
+            <p>Total Pasien</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <h2 id="totalJadwal">0</h2>
+            <p>Jadwal Dikonfirmasi</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">💬</div>
+            <h2 id="totalSelesai">0</h2>
+            <p>Konsultasi Selesai</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">⏳</div>
+            <h2 id="totalMenunggu">0</h2>
+            <p>Menunggu Konfirmasi</p>
+        </div>
+
+    </div>
+
+    <div class="card">
+        <div class="card-heading">
+            <h3>Jadwal Konsultasi Terbaru</h3>
+            <button onclick="goPage('jadwal')">Lihat Semua →</button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nama Pasien</th>
+                        <th>Tanggal</th>
+                        <th>Konselor</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="dashboardSchedule">
+                    <tr><td colspan="4">Memuat data...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-heading">
+            <h3>Informasi ARUNIKA</h3>
+        </div>
+
+        <p style="font-size:13px; line-height:1.9; color:var(--olive)">
+            Selamat bertugas. Melalui ARUNIKA, Anda dapat mengelola
+            permintaan konsultasi dan memantau cerita pengguna dalam
+            satu dashboard.
+        </p>
+    </div>
+
+</section>
+
+<!-- JADWAL -->
+
+<section class="page" id="jadwal">
+
+    <div class="page-title">
+        <h1>Jadwal Konsultasi</h1>
+        <p>Kelola dan konfirmasi permintaan konsultasi pengguna.</p>
+    </div>
+
+    <div class="card">
+        <div class="card-heading">
+            <h3>Daftar Permintaan Konsultasi</h3>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nama Pengguna</th>
+                        <th>Tanggal</th>
+                        <th>Konselor</th>
+                        <th>Metode</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="scheduleTable">
+                    <tr><td colspan="6">Memuat data...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+<!-- RUANG CERITA -->
+
+<section class="page" id="cerita">
+
+    <div class="page-title">
+        <h1>Ruang Cerita Pengguna</h1>
+        <p>
+            Baca cerita pengguna, ambil cerita untuk ditangani,
+            dan berikan balasan melalui dashboard ini.
+        </p>
+    </div>
+
+    <div class="card">
+        <div class="card-heading">
+            <h3>Daftar Cerita Pengguna</h3>
+            <button onclick="loadCerita()">↻ Perbarui</button>
+        </div>
+
+        <div id="storyList">
+            <div class="empty">Memuat cerita...</div>
+        </div>
+    </div>
+
+</section>
+
+<!-- DATA PASIEN -->
+
+<section class="page" id="pasien">
+
+    <div class="page-title">
+        <h1>Data Pengguna</h1>
+        <p>Daftar pengguna yang pernah mengajukan konsultasi.</p>
+    </div>
+
+    <div class="card">
+        <div class="card-heading">
+            <h3>Daftar Pengguna</h3>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Nama</th>
+                        <th>Email</th>
+                        <th>Konselor</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="patientTable">
+                    <tr><td colspan="5">Memuat data...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+<!-- RIWAYAT -->
+
+<section class="page" id="riwayat">
+
+    <div class="page-title">
+        <h1>Riwayat Konsultasi</h1>
+        <p>Daftar konsultasi yang telah selesai atau ditolak.</p>
+    </div>
+
+    <div class="card">
+        <div class="card-heading">
+            <h3>Riwayat Konsultasi</h3>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nama</th>
+                        <th>Tanggal</th>
+                        <th>Konselor</th>
+                        <th>Metode</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="historyTable">
+                    <tr><td colspan="5">Memuat data...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+<!-- PROFIL -->
+
+<section class="page" id="profil">
+
+    <div class="page-title">
+        <h1>Profil Konselor</h1>
+        <p>Informasi akun dan identitas konselor.</p>
+    </div>
+
+    <div class="card">
+
+        <div class="profile-box">
+            <div class="profile-avatar">👨‍⚕️</div>
+            <div>
+                <h2 id="profileName">Dr. Andi Pratama</h2>
+                <p>Konselor ARUNIKA</p>
+            </div>
+        </div>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Nama Lengkap</label>
+                <input type="text" id="doctorName" value="Dr. Andi Pratama">
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="doctorEmail" value="konselor@arunika.id">
+            </div>
+
+            <div class="form-group">
+                <label>Spesialisasi</label>
+                <input type="text" id="doctorSpecialty" value="Konselor ARUNIKA">
+            </div>
+
+            <div class="form-group">
+                <label>Nomor Telepon</label>
+                <input type="text" id="doctorPhone" value="">
+            </div>
+
+            <div class="form-group full">
+                <label>Deskripsi</label>
+                <textarea id="doctorDescription">Membantu pengguna mendapatkan ruang konsultasi yang nyaman dan mendukung.</textarea>
+            </div>
+
+        </div>
+
+        <button class="btn" onclick="saveProfile()">Simpan Perubahan</button>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer class="footer">
+    © 2026 ARUNIKA. Ruang Cerita dan Konsultasi.
+</footer>
+
+</div>
+</div>
+
+<script>
+
+/* =====================================
+   IDENTITAS KONSELOR
+===================================== */
+
+function getDoctorName() {
+    return localStorage.getItem('arunikaDoctorName') ||
+        'Dr. Andi Pratama';
+}
+
+function updateDoctorDisplay() {
+    const nama = getDoctorName();
+
+    document.getElementById('headerName').textContent = nama;
+    document.getElementById('welcomeName').textContent = nama;
+    document.getElementById('profileName').textContent = nama;
+    document.getElementById('doctorName').value = nama;
+}
+
+
+/* =====================================
+   NAVIGASI
+===================================== */
+
+function showPage(pageId, button) {
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document.getElementById(pageId).classList.add('active');
+
+    document.querySelectorAll('.sidebar nav button').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    if (button) {
+        button.classList.add('active');
+    } else {
+        document.querySelectorAll('.sidebar nav button').forEach(btn => {
+            if (btn.getAttribute('onclick').includes(pageId)) {
+                btn.classList.add('active');
+            }
+        });
+    }
+
+    const headings = {
+        dashboard: 'Dashboard',
+        jadwal: 'Jadwal Konsultasi',
+        cerita: 'Ruang Cerita',
+        pasien: 'Data Pengguna',
+        riwayat: 'Riwayat Konsultasi',
+        profil: 'Profil Konselor'
+    };
+
+    document.getElementById('pageHeading').textContent =
+        headings[pageId];
+
+    if (pageId === 'cerita') {
+        loadCerita();
+    }
+
+    if (pageId === 'jadwal' ||
+        pageId === 'dashboard' ||
+        pageId === 'pasien' ||
+        pageId === 'riwayat') {
+        loadKonsultasi();
+    }
+
+    window.scrollTo(0, 0);
+}
+
+function goPage(pageId) {
+    showPage(pageId);
+}
+
+
+/* =====================================
+   FORMAT TANGGAL
+===================================== */
+
+function formatTanggal(tanggal) {
+    if (!tanggal) return '-';
+
+    const date = new Date(tanggal);
+
+    if (isNaN(date.getTime())) return '-';
+
+    return date.toLocaleDateString('id-ID', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+    });
+}
+
+
+/* =====================================
+   FORMAT STATUS
+===================================== */
+
+function statusClass(status) {
+    if (status === 'Dikonfirmasi' || status === 'Selesai') {
+        return 'status done';
+    }
+
+    if (status === 'Ditolak') {
+        return 'status rejected';
+    }
+
+    if (status === 'Sedang Ditangani') {
+        return 'status processing';
+    }
+
+    return 'status';
+}
+
+
+/* =====================================
+   AMANKAN TEKS
+===================================== */
+
+function escapeHTML(teks) {
+    return String(teks ?? '').replace(/[&<>"']/g, karakter => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    })[karakter]);
+}
+
+
+/* =====================================
+   MEMUAT DATA KONSULTASI
+===================================== */
+
+async function loadKonsultasi() {
+    try {
+        const response = await fetch('/api/konsultasi');
+
+        if (!response.ok) {
+            throw new Error('Gagal mengambil data');
+        }
+
+        const data = await response.json();
+
+        tampilkanJadwal(data);
+        tampilkanDashboard(data);
+        tampilkanPasien(data);
+        tampilkanRiwayat(data);
+        updateDashboardStats(data);
+
+    } catch (error) {
+        console.error(error);
+
+        document.getElementById('scheduleTable').innerHTML =
+            '<tr><td colspan="6" class="empty">Gagal memuat data. Periksa server.</td></tr>';
+
+        document.getElementById('dashboardSchedule').innerHTML =
+            '<tr><td colspan="4" class="empty">Gagal memuat data.</td></tr>';
+    }
+}
+
+
+/* =====================================
+   TABEL JADWAL
+===================================== */
+
+function tampilkanJadwal(data) {
+    const tabel = document.getElementById('scheduleTable');
+
+    if (data.length === 0) {
+        tabel.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty">
+                    Belum ada permintaan konsultasi.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    tabel.innerHTML = data.map(item => {
+        let aksi = '';
+
+        if (item.status === 'Menunggu') {
+            aksi = `
+                <div class="action-buttons">
+                    <button class="btn"
+                        onclick="updateStatus(${Number(item.id)}, 'Dikonfirmasi')">
+                        Terima
+                    </button>
+
+                    <button class="btn btn-danger"
+                        onclick="updateStatus(${Number(item.id)}, 'Ditolak')">
+                        Tolak
+                    </button>
+                </div>
+            `;
+        } else {
+            aksi = '<span class="status">Diproses</span>';
+        }
+
+        return `
+            <tr>
+                <td>${escapeHTML(item.nama)}</td>
+                <td>${formatTanggal(item.tanggal)}</td>
+                <td>${escapeHTML(item.konselor)}</td>
+                <td>${escapeHTML(item.metode)}</td>
+                <td>
+                    <span class="${statusClass(item.status)}">
+                        ${escapeHTML(item.status)}
+                    </span>
+                </td>
+                <td>${aksi}</td>
+            </tr>
+        `;
+    }).join('');
+}
+
+
+/* =====================================
+   TABEL DASHBOARD
+===================================== */
+
+function tampilkanDashboard(data) {
+    const tabel = document.getElementById('dashboardSchedule');
+    const terbaru = [...data].reverse().slice(0, 5);
+
+    if (terbaru.length === 0) {
+        tabel.innerHTML = `
+            <tr>
+                <td colspan="4" class="empty">
+                    Belum ada jadwal konsultasi.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    tabel.innerHTML = terbaru.map(item => `
+        <tr>
+            <td>${escapeHTML(item.nama)}</td>
+            <td>${formatTanggal(item.tanggal)}</td>
+            <td>${escapeHTML(item.konselor)}</td>
+            <td>
+                <span class="${statusClass(item.status)}">
+                    ${escapeHTML(item.status)}
+                </span>
+            </td>
+        </tr>
+    `).join('');
+}
+
+
+/* =====================================
+   DATA PENGGUNA
+===================================== */
+
+function tampilkanPasien(data) {
+    const tabel = document.getElementById('patientTable');
+
+    const pengguna = [];
+    const emailTerdaftar = new Set();
+
+    data.forEach(item => {
+        if (!emailTerdaftar.has(item.email)) {
+            emailTerdaftar.add(item.email);
+            pengguna.push(item);
+        }
+    });
+
+    if (pengguna.length === 0) {
+        tabel.innerHTML = `
+            <tr>
+                <td colspan="5" class="empty">
+                    Belum ada data pengguna.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    tabel.innerHTML = pengguna.map((item, index) => `
+        <tr>
+            <td>${index + 1}</td>
+            <td>${escapeHTML(item.nama)}</td>
+            <td>${escapeHTML(item.email)}</td>
+            <td>${escapeHTML(item.konselor)}</td>
+            <td>
+                <span class="${statusClass(item.status)}">
+                    ${escapeHTML(item.status)}
+                </span>
+            </td>
+        </tr>
+    `).join('');
+}
+
+
+/* =====================================
+   RIWAYAT KONSULTASI
+===================================== */
+
+function tampilkanRiwayat(data) {
+    const tabel = document.getElementById('historyTable');
+
+    const riwayat = data.filter(item =>
+        item.status === 'Selesai' ||
+        item.status === 'Ditolak'
+    );
+
+    if (riwayat.length === 0) {
+        tabel.innerHTML = `
+            <tr>
+                <td colspan="5" class="empty">
+                    Belum ada riwayat konsultasi.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    tabel.innerHTML = riwayat.map(item => `
+        <tr>
+            <td>${escapeHTML(item.nama)}</td>
+            <td>${formatTanggal(item.tanggal)}</td>
+            <td>${escapeHTML(item.konselor)}</td>
+            <td>${escapeHTML(item.metode)}</td>
+            <td>
+                <span class="${statusClass(item.status)}">
+                    ${escapeHTML(item.status)}
+                </span>
+            </td>
+        </tr>
+    `).join('');
+}
+
+
+/* =====================================
+   STATISTIK
+===================================== */
+
+function updateDashboardStats(data) {
+    const totalPasien = new Set(
+        data.map(item => item.email)
+    ).size;
+
+    const menunggu = data.filter(item =>
+        item.status === 'Menunggu'
+    ).length;
+
+    const jadwal = data.filter(item =>
+        item.status === 'Dikonfirmasi'
+    ).length;
+
+    const selesai = data.filter(item =>
+        item.status === 'Selesai'
+    ).length;
+
+    document.getElementById('totalPasien').textContent =
+        totalPasien;
+
+    document.getElementById('totalJadwal').textContent =
+        jadwal;
+
+    document.getElementById('totalMenunggu').textContent =
+        menunggu;
+
+    document.getElementById('totalSelesai').textContent =
+        selesai;
+}
+
+
+/* =====================================
+   MENGUBAH STATUS KONSULTASI
+===================================== */
+
+async function updateStatus(id, status) {
+    const pertanyaan = status === 'Dikonfirmasi'
+        ? 'Terima permintaan konsultasi ini?'
+        : 'Tolak permintaan konsultasi ini?';
+
+    if (!confirm(pertanyaan)) return;
+
+    try {
+        const response = await fetch(`/api/konsultasi/${id}`, {
+            method: 'PATCH',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ status })
+        });
+
+        const hasil = await response.json();
+
+        if (!response.ok) {
+            alert(hasil.pesan || 'Gagal memperbarui status.');
+            return;
+        }
+
+        alert(hasil.pesan || 'Status berhasil diperbarui.');
+
+        await loadKonsultasi();
+
+    } catch (error) {
+        alert('Tidak dapat terhubung ke server.');
+        console.error(error);
+    }
+}
+
+
+/* =====================================
+   RUANG CERITA
+===================================== */
+
+// Mengambil cerita dari server
+async function loadCerita() {
+    const daftar = document.getElementById('storyList');
+
+    try {
+        const response = await fetch('/api/cerita');
+
+        if (!response.ok) {
+            throw new Error('Gagal mengambil cerita.');
+        }
+
+        const data = await response.json();
+
+        tampilkanCerita(data);
+
+    } catch (error) {
+        console.error(error);
+
+        daftar.innerHTML = `
+            <div class="empty">
+                Gagal memuat cerita. Pastikan server ARUNIKA berjalan.
+            </div>
+        `;
+    }
+}
+
+
+// Menampilkan cerita pengguna
+function tampilkanCerita(data) {
+    const daftar = document.getElementById('storyList');
+
+    if (!Array.isArray(data) || data.length === 0) {
+        daftar.innerHTML = `
+            <div class="empty">
+                Belum ada cerita dari pengguna.
+            </div>
+        `;
+        return;
+    }
+
+    const terbaru = [...data].reverse();
+
+    daftar.innerHTML = terbaru.map(item => {
+        const id = Number(item.id);
+        const status = item.status || 'Menunggu';
+        const nama = item.nama || 'Anonim';
+        const konselor = item.konselorPenanggungJawab;
+        const namaKonselor = getDoctorName();
+
+        let aksi = '';
+        let tampilanBalasan = '';
+
+        // Jika cerita belum diambil
+        if (status === 'Menunggu') {
+            aksi = `
+                <div class="story-actions">
+                    <button class="btn"
+                        onclick="ambilCerita(${id})">
+                        Ambil Cerita
+                    </button>
+                </div>
+            `;
+        }
+
+        // Jika sedang ditangani
+        else if (status === 'Sedang Ditangani') {
+
+            // Pastikan cerita ditangani oleh konselor yang sedang login
+            if (konselor === namaKonselor) {
+
+                if (item.balasan && String(item.balasan).trim()) {
+
+                    tampilanBalasan = `
+                        <div class="reply-preview">
+                            <strong>Balasan yang sudah dikirim</strong>
+                            <p>${escapeHTML(item.balasan)}</p>
+                            <small>
+                                Dikirim oleh ${escapeHTML(item.namaKonselor || namaKonselor)}
+                                ${item.tanggalBalasan ? ' · ' + formatTanggal(item.tanggalBalasan) : ''}
+                            </small>
+                        </div>
+                    `;
+
+                    aksi = `
+                        <div class="story-actions">
+                            <button class="btn btn-success"
+                                onclick="selesaikanCerita(${id})">
+                                Tandai Selesai
+                            </button>
+                        </div>
+                    `;
+
+                } else {
+
+                    aksi = `
+                        <div class="reply-form">
+                            <h4>Berikan Balasan kepada Pengguna</h4>
+
+                            <p>
+                                Tulis tanggapan yang jelas, sopan,
+                                dan mendukung pengguna.
+                            </p>
+
+                            <textarea
+                                id="balasan-${id}"
+                                maxlength="5000"
+                                placeholder="Tuliskan balasan konselor di sini..."
+                                oninput="hitungKarakter(${id})"
+                            ></textarea>
+
+                            <div class="reply-form-footer">
+                                <span class="reply-counter" id="counter-${id}">
+                                    0/5000 karakter
+                                </span>
+
+                                <button
+                                    class="btn btn-success"
+                                    onclick="kirimBalasan(${id})">
+                                    Kirim Balasan →
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+            } else {
+                aksi = `
+                    <div class="story-actions">
+                        <span class="story-meta">
+                            Cerita sedang ditangani oleh
+                            ${escapeHTML(konselor || 'konselor lain')}.
+                        </span>
+                    </div>
+                `;
+            }
+        }
+
+        // Jika cerita telah selesai
+        else if (status === 'Selesai') {
+
+            if (item.balasan && String(item.balasan).trim()) {
+                tampilanBalasan = `
+                    <div class="reply-preview">
+                        <strong>Balasan Konselor</strong>
+                        <p>${escapeHTML(item.balasan)}</p>
+                        <small>
+                            Dikirim oleh ${escapeHTML(item.namaKonselor || konselor || 'Konselor ARUNIKA')}
+                            ${item.tanggalBalasan ? ' · ' + formatTanggal(item.tanggalBalasan) : ''}
+                        </small>
+                    </div>
+                `;
+            }
+
+            aksi = `
+                <div class="story-actions">
+                    <span class="status done">Penanganan Selesai</span>
+                </div>
+            `;
+        }
+
+        return `
+            <div class="story-item">
+
+                <div class="story-top">
+                    <div>
+                        <h4>${escapeHTML(nama)}</h4>
+
+                        <span class="story-category">
+                            ${escapeHTML(item.kategori || 'Lainnya')}
+                        </span>
+                    </div>
+
+                    <span class="${statusClass(status)}">
+                        ${escapeHTML(status)}
+                    </span>
+                </div>
+
+                <hr class="story-divider">
+
+                <div class="story-message">${escapeHTML(item.cerita)}</div>
+
+                <div class="story-meta">
+                    Tanggal: ${formatTanggal(item.tanggalDibuat || item.createdAt)}
+                    <br>
+                    Konselor penanggung jawab:
+                    ${escapeHTML(konselor || 'Belum ada')}
+                </div>
+
+                ${tampilanBalasan}
+                ${aksi}
+
+            </div>
+        `;
+    }).join('');
+}
+
+
+/* =====================================
+   HITUNG KARAKTER BALASAN
+===================================== */
+
+function hitungKarakter(id) {
+    const textarea = document.getElementById(`balasan-${id}`);
+    const counter = document.getElementById(`counter-${id}`);
+
+    if (!textarea || !counter) return;
+
+    counter.textContent = textarea.value.length + '/5000 karakter';
+}
+
+
+/* =====================================
+   KONSELOR MENGAMBIL CERITA
+===================================== */
+
+async function ambilCerita(id) {
+    const namaKonselor = getDoctorName();
+
+    if (!confirm('Apakah kamu yakin ingin menangani cerita ini?')) {
+        return;
+    }
+
+    try {
+        const response = await fetch(`/api/cerita/${id}/ambil`, {
+            method: 'PATCH',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                namaKonselor: namaKonselor
+            })
+        });
+
+        const hasil = await response.json();
+
+        if (!response.ok) {
+            alert(hasil.pesan || 'Cerita gagal diambil.');
+            await loadCerita();
+            return;
+        }
+
+        alert(hasil.pesan || 'Cerita berhasil diambil.');
+
+        await loadCerita();
+
+    } catch (error) {
+        console.error(error);
+        alert('Tidak dapat terhubung ke server.');
+    }
+}
+
+
+/* =====================================
+   KONSELOR MENGIRIM BALASAN
+===================================== */
+
+async function kirimBalasan(id) {
+    const textarea = document.getElementById(`balasan-${id}`);
+
+    if (!textarea) return;
+
+    const balasan = textarea.value.trim();
+
+    if (!balasan) {
+        alert('Silakan tulis balasan terlebih dahulu.');
+        textarea.focus();
+        return;
+    }
+
+    if (balasan.length > 5000) {
+        alert('Balasan maksimal 5.000 karakter.');
+        return;
+    }
+
+    const konfirmasi = confirm(
+        'Apakah kamu yakin ingin mengirim balasan ini kepada pengguna?'
+    );
+
+    if (!konfirmasi) return;
+
+    const tombol = textarea
+        .closest('.reply-form')
+        .querySelector('button');
+
+    tombol.disabled = true;
+    tombol.textContent = 'Mengirim...';
+
+    try {
+        const response = await fetch(`/api/cerita/${id}/balas`, {
+            method: 'PATCH',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                namaKonselor: getDoctorName(),
+                balasan: balasan
+            })
+        });
+
+        const hasil = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                hasil.pesan || 'Balasan gagal dikirim.'
+            );
+        }
+
+        alert(
+            hasil.pesan ||
+            'Balasan berhasil dikirim kepada pengguna.'
+        );
+
+        // Muat ulang daftar cerita untuk melihat balasan tersimpan
+        await loadCerita();
+
+    } catch (error) {
+        console.error(error);
+
+        alert(error.message || 'Terjadi kesalahan saat mengirim balasan.');
+
+        tombol.disabled = false;
+        tombol.textContent = 'Kirim Balasan →';
+    }
+}
+
+
+/* =====================================
+   MENYELESAIKAN CERITA
+===================================== */
+
+async function selesaikanCerita(id) {
+    if (!confirm('Apakah cerita ini sudah selesai ditangani?')) {
+        return;
+    }
+
+    try {
+        const response = await fetch(`/api/cerita/${id}/selesai`, {
+            method: 'PATCH',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        });
+
+        const hasil = await response.json();
+
+        if (!response.ok) {
+            alert(hasil.pesan || 'Gagal menyelesaikan cerita.');
+            await loadCerita();
+            return;
+        }
+
+        alert(hasil.pesan || 'Penanganan cerita selesai.');
+
+        await loadCerita();
+
+    } catch (error) {
+        console.error(error);
+        alert('Tidak dapat terhubung ke server.');
+    }
+}
+
+
+/* =====================================
+   SIMPAN PROFIL KONSELOR
+===================================== */
+
+function saveProfile() {
+    const nama = document.getElementById('doctorName').value.trim();
+
+    if (!nama) {
+        alert('Nama konselor tidak boleh kosong.');
+        return;
+    }
+
+    localStorage.setItem('arunikaDoctorName', nama);
+
+    document.getElementById('headerName').textContent = nama;
+    document.getElementById('welcomeName').textContent = nama;
+    document.getElementById('profileName').textContent = nama;
+
+    alert('Profil berhasil diperbarui.');
+
+    loadCerita();
+}
+
+
+/* =====================================
+   LOGOUT
+===================================== */
+
+function logout() {
+    if (confirm('Apakah Anda yakin ingin keluar dari dashboard?')) {
+        window.location.href = 'login-dokter.html';
+    }
+}
+
+
+/* =====================================
+   JALANKAN SAAT HALAMAN DIBUKA
+===================================== */
+
+updateDoctorDisplay();
+loadKonsultasi();
+loadCerita();
+
+
+/* =====================================
+   PEMBARUAN OTOMATIS
+===================================== */
+
+// Pembaruan otomatis setiap 5 detik.
+// Tidak memuat ulang cerita ketika konselor sedang mengetik balasan.
+
+setInterval(() => {
+    loadKonsultasi();
+
+    const sedangMengetik =
+        document.activeElement &&
+        document.activeElement.classList.contains('reply-input');
+
+    if (!sedangMengetik) {
+        // Jangan mengganggu textarea yang sedang aktif
+        const textareaAktif = document.activeElement;
+
+        if (
+            !textareaAktif ||
+            !textareaAktif.id.startsWith('balasan-')
+        ) {
+            loadCerita();
+        }
+    }
+}, 5000);
+
+</script>
+
+</body>
+</html>

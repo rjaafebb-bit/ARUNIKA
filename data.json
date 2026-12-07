@@ -1,0 +1,169 @@
+{
+  "konsultasi": [
+    {
+      "id": 1796318036670,
+      "nama": "Raja Febriansah",
+      "email": "pebriraja@gmail.com",
+      "konselor": "Konselor A",
+      "tanggal": "3037-02-06",
+      "metode": "Online",
+      "status": "Dikonfirmasi"
+    },
+    {
+      "id": 1796318620673,
+      "nama": "paiq",
+      "email": "paiq@gmail.com",
+      "konselor": "Konselor B",
+      "tanggal": "2008-02-05",
+      "metode": "Online",
+      "status": "Dikonfirmasi"
+    },
+    {
+      "id": 1796390901475,
+      "nama": "raja",
+      "email": "pebriraja@gmail.com",
+      "konselor": "Konselor A",
+      "tanggal": "0207-02-06",
+      "metode": "Online",
+      "status": "Dikonfirmasi"
+    },
+    {
+      "id": 1796460093190,
+      "nama": "Raja Febriansah",
+      "email": "pebriraja@gmail.com",
+      "konselor": "Konselor A",
+      "tanggal": "0207-02-06",
+      "metode": "Online",
+      "status": "Dikonfirmasi",
+      "tanggalDibuat": "2026-12-05T08:41:33.190Z"
+    },
+    {
+      "id": 1796477363365,
+      "nama": "dinda",
+      "email": "dindaborok@gmail.com",
+      "konselor": "Konselor A",
+      "tanggal": "2026-12-24",
+      "metode": "Online",
+      "status": "Dikonfirmasi",
+      "tanggalDibuat": "2026-12-05T13:29:23.365Z"
+    },
+    {
+      "id": 1796632466069,
+      "nama": "Raja Febriansah",
+      "email": "pebriraja@gmail.com",
+      "konselor": "Safira",
+      "tanggal": "2026-12-07",
+      "metode": "Online",
+      "status": "Dikonfirmasi",
+      "tanggalDibuat": "2026-12-07T08:34:26.069Z"
+    }
+  ],
+  "cerita": [
+    {
+      "id": 1796319724471,
+      "nama": "Anonim",
+      "anonim": true,
+      "kategori": "Keluarga",
+      "cerita": "baik banget",
+      "status": "Menunggu",
+      "konselorPenanggungJawab": null,
+      "tanggalDibuat": "2026-12-03T17:42:04.471Z"
+    },
+    {
+      "id": 1796319899371,
+      "nama": "Anonim",
+      "anonim": true,
+      "kategori": "Masalah pribadi",
+      "cerita": "nnnnnn",
+      "status": "Menunggu",
+      "konselorPenanggungJawab": null,
+      "tanggalDibuat": "2026-12-03T17:44:59.371Z"
+    },
+    {
+      "id": 1796320248282,
+      "nama": "pp",
+      "anonim": false,
+      "kategori": "Masalah pribadi",
+      "cerita": "pppp",
+      "status": "Menunggu",
+      "konselorPenanggungJawab": null,
+      "tanggalDibuat": "2026-12-03T17:50:48.282Z"
+    },
+    {
+      "id": 1796458737521,
+      "nama": "Raja Febriansah",
+      "anonim": false,
+      "kategori": "Pertemanan dan hubungan sosial",
+      "cerita": "Anjirlah",
+      "status": "Selesai",
+      "konselorPenanggungJawab": "Dr. Andi Pratama",
+      "tanggalDibuat": "2026-12-05T08:18:57.521Z"
+    },
+    {
+      "id": 1796459983887,
+      "nama": "Raja Febriansah",
+      "emailPengguna": "pebriraja@gmail.com",
+      "anonim": false,
+      "kategori": "Masalah pribadi",
+      "cerita": "oiiii",
+      "status": "Sedang Ditangani",
+      "konselorPenanggungJawab": "Dr. Andi Pratama",
+      "balasan": "apaaa aanjyy",
+      "namaKonselor": "Dr. Andi Pratama",
+      "tanggalBalasan": "2026-12-05T08:40:03.711Z",
+      "tanggalDibuat": "2026-12-05T08:39:43.886Z",
+      "createdAt": "2026-12-05T08:39:43.886Z",
+      "tanggalDiambil": "2026-12-05T08:39:52.248Z"
+    },
+    {
+      "id": 1796477253227,
+      "nama": "dinda",
+      "emailPengguna": "dindaborok@gmail.com",
+      "anonim": false,
+      "kategori": "Keluarga",
+      "cerita": "sedih",
+      "status": "Sedang Ditangani",
+      "konselorPenanggungJawab": "Dr. Andi Pratama",
+      "balasan": "kenapa sedih",
+      "namaKonselor": "Dr. Andi Pratama",
+      "tanggalBalasan": "2026-12-05T13:28:00.676Z",
+      "tanggalDibuat": "2026-12-05T13:27:33.227Z",
+      "createdAt": "2026-12-05T13:27:33.227Z",
+      "tanggalDiambil": "2026-12-05T13:27:49.822Z"
+    }
+  ],
+  "pengguna": [
+    {
+      "id": 1796436143401,
+      "nama": "Raja Febriansah",
+      "email": "pebriraja@gmail.com",
+      "salt": "d850e7a539441dc96622546d2bfb70d7",
+      "passwordHash": "faee30bd1e4b5f6f5bddb5522661a29f2e5cb41af85a4992333c2490d74e760dc2b1c3901b25e3f329c2d39a5f8b56e9417c8e3863909cc0476b7508810134a9",
+      "tanggalDaftar": "2026-12-05T02:02:23.401Z"
+    },
+    {
+      "id": 1796437845633,
+      "nama": "Safira",
+      "email": "safira@gmail.com",
+      "salt": "69ede9c123184f08ec93d69f00b0ac81",
+      "passwordHash": "4bdf624d535dc507cf619be166f3541c1c1e0424ddc0fb3ffd19ba7ce000eb6286361293c50ab42bd1d4ee264e595935927d777ebd6e0890ac6caea278a669b1",
+      "tanggalDaftar": "2026-12-05T02:30:45.633Z"
+    },
+    {
+      "id": 1796456330288,
+      "nama": "paiq alamudin",
+      "email": "paiq@gmail.com",
+      "salt": "5bd67bd4f498a82ffe4d156ee4493a82",
+      "passwordHash": "d87bf496ce13505f1c2bd5adc387b81074cc1294e614be6f5082a9d86e7409bcea78d6984ae842838b82477dc00a4e7ca37f2cb3abe0ac9e9f3073d71ff20f02",
+      "tanggalDaftar": "2026-12-05T07:38:50.288Z"
+    },
+    {
+      "id": 1796477222661,
+      "nama": "dinda",
+      "email": "dindaborok@gmail.com",
+      "salt": "f2b52bf4e299a6ba79d65de489ec0783",
+      "passwordHash": "3e3e5b2523722d0fa129f2d4dc14737489831991d44f2bc35e48670f168bbf320a1339abfd586aa038f180c2818b22c138287527eae565cb2ea878987fca41a1",
+      "tanggalDaftar": "2026-12-05T13:27:02.661Z"
+    }
+  ]
+}

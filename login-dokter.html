@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Konselor - ARUNIKA</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="login.html" class="back">← Kembali</a>
+    <h2>ARUNIKA</h2>
+</header>
+
+<main class="login-container">
+    <div class="login-card">
+        <div class="login-symbol">♙</div>
+
+        <h1>Selamat Datang, Konselor!</h1>
+        <p class="subtitle">Masuk menggunakan akun konselor Anda.</p>
+
+        <form id="loginForm">
+            <label>Email</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Masukkan email Anda"
+                required
+            >
+
+            <label>Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Masukkan password"
+                required
+            >
+
+            <button type="submit">Masuk sebagai Konselor</button>
+        </form>
+
+        <p class="note">
+            Selamat bertugas dan berikan layanan terbaik melalui ARUNIKA.
+        </p>
+    </div>
+</main>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    try {
+        const response = await fetch("/api/login-dokter", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ email, password })
+        });
+
+        const hasil = await response.json();
+
+        if (!response.ok) {
+            alert(hasil.pesan || "Email atau password salah.");
+            return;
+        }
+
+        localStorage.setItem("arunikaDoctorName", hasil.konselor.nama);
+        localStorage.setItem("arunikaDoctorEmail", hasil.konselor.email);
+
+        alert("Login berhasil. Selamat datang, " + hasil.konselor.nama + "!");
+        window.location.href = "dokter.html";
+
+    } catch (error) {
+        alert("Tidak dapat terhubung ke server. Pastikan server ARUNIKA berjalan.");
+    }
+});
+</script>
+
+</body>
+</html>

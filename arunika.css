@@ -1,0 +1,1228 @@
+
+/* =========================================
+   ARUNIKA - BIMBINGAN & KONSELING
+   Theme: Cream, Sage Green & Olive
+   Updated: Dashboard + Profil + Ruang Pengetahuan
+========================================= */
+
+:root {
+    --cream: #F3EBDD;
+    --sage: #596B50;
+    --pale-sage: #DCE5D5;
+    --olive: #3F4D38;
+    --surface: #FFFEFA;
+    --muted: #7B8875;
+    --border: rgba(89, 107, 80, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--olive);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+section {
+    scroll-margin-top: 100px;
+}
+
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar {
+    min-height: 82px;
+    padding: 12px 7%;
+    background: var(--pale-sage);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 15px rgba(63, 77, 56, 0.06);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--olive);
+    flex-shrink: 0;
+}
+
+.logo-symbol {
+    font-size: 38px;
+    color: var(--sage);
+}
+
+.logo strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    line-height: 1.3;
+    letter-spacing: 1px;
+}
+
+.logo small {
+    font-size: 10px;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-left: auto;
+}
+
+.nav-menu a {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--olive);
+    transition: 0.3s;
+    white-space: nowrap;
+}
+
+.nav-menu a:hover {
+    color: var(--sage);
+}
+
+.nav-button {
+    border: 1px solid var(--sage);
+    border-radius: 30px;
+    padding: 9px 19px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--sage);
+    transition: 0.3s;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.nav-button:hover {
+    background: var(--sage);
+    color: var(--cream);
+}
+
+/* Ikon Profil */
+
+.profile-icon {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    border-radius: 50%;
+    background: var(--cream);
+    color: var(--sage);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    border: 1px solid rgba(89, 107, 80, 0.2);
+    transition: 0.3s;
+    flex-shrink: 0;
+}
+
+.profile-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.profile-icon:hover {
+    background: var(--sage);
+    color: white;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   GENERAL
+========================================= */
+
+.section {
+    padding: 85px 8%;
+}
+
+.eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--sage);
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 45px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    color: var(--olive);
+    margin: 10px 0;
+}
+
+.section-heading p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--sage);
+}
+
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.btn-primary,
+.btn-outline {
+    display: inline-block;
+    padding: 13px 24px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: var(--sage);
+    color: var(--cream);
+    border: 1px solid var(--sage);
+}
+
+.btn-primary:hover {
+    background: var(--olive);
+    border-color: var(--olive);
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    border: 1px solid var(--sage);
+    color: var(--sage);
+}
+
+.btn-outline:hover {
+    background: var(--sage);
+    color: var(--cream);
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero {
+    padding: 75px 8%;
+    min-height: 550px;
+    display: flex;
+    align-items: center;
+    gap: 55px;
+    background: var(--cream);
+}
+
+.hero-content {
+    flex: 1.1;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.18;
+    color: var(--olive);
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--sage);
+}
+
+.hero-content > p {
+    font-size: 14px;
+    max-width: 520px;
+    line-height: 1.9;
+    color: var(--sage);
+    margin-bottom: 28px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-note {
+    margin-top: 25px;
+    font-size: 12px;
+    color: var(--sage);
+}
+
+.hero-visual {
+    flex: 1;
+    height: 370px;
+    position: relative;
+}
+
+.hero-visual > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 48% 48% 15px 15px;
+}
+
+.hero-caption {
+    position: absolute;
+    bottom: -20px;
+    left: -25px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 15px 20px;
+    background: var(--pale-sage);
+    color: var(--olive);
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(63, 77, 56, 0.12);
+}
+
+.hero-caption > span {
+    font-size: 30px;
+    color: var(--sage);
+}
+
+.hero-caption strong,
+.hero-caption small {
+    display: block;
+}
+
+.hero-caption small {
+    font-size: 11px;
+    color: var(--sage);
+}
+
+
+/* =========================================
+   SERVICES
+========================================= */
+
+.services {
+    background: var(--pale-sage);
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.service-card {
+    position: relative;
+    background: var(--cream);
+    color: var(--olive);
+    padding: 28px 23px;
+    border-radius: 18px;
+    min-height: 295px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    transition: 0.35s;
+    overflow: hidden;
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 30px rgba(63, 77, 56, 0.13);
+}
+
+.service-icon {
+    width: 55px;
+    height: 55px;
+    background: var(--pale-sage);
+    color: var(--sage);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.service-number {
+    position: absolute;
+    right: 22px;
+    top: 25px;
+    font-size: 12px;
+    color: var(--sage);
+    opacity: 0.65;
+    font-weight: 700;
+}
+
+.service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    font-size: 12px;
+    line-height: 1.9;
+    color: var(--sage);
+    margin-bottom: 20px;
+}
+
+.service-link {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--sage);
+    margin-top: auto;
+    border-top: 1px solid var(--border);
+    padding-top: 15px;
+}
+
+
+/* =========================================
+   RUANG CERITA
+========================================= */
+
+.story-section {
+    background: var(--cream);
+}
+
+.story-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.story-content h2,
+.appointment-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 39px;
+    line-height: 1.3;
+    color: var(--olive);
+    margin: 15px 0;
+}
+
+.story-content h2 span,
+.appointment-info h2 span {
+    display: block;
+    color: var(--sage);
+}
+
+.story-content > p,
+.appointment-info > p {
+    font-size: 14px;
+    line-height: 2;
+    color: var(--sage);
+    margin-bottom: 22px;
+}
+
+.story-points {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--olive);
+}
+
+
+/* =========================================
+   FORM CARD
+========================================= */
+
+.story-form-card,
+.appointment-form-card {
+    background: var(--pale-sage);
+    color: var(--olive);
+    border-radius: 22px;
+    padding: 32px;
+    box-shadow: 0 12px 35px rgba(63, 77, 56, 0.08);
+}
+
+.form-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.form-icon {
+    background: var(--cream);
+    color: var(--sage);
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+.form-heading h3,
+.appointment-form-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+}
+
+.form-heading p,
+.appointment-form-card > p {
+    font-size: 12px;
+    color: var(--sage);
+}
+
+form label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--olive);
+    margin: 15px 0 7px;
+}
+
+form input:not([type="checkbox"]),
+form select,
+form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    color: var(--olive);
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(89, 107, 80, 0.09);
+}
+
+form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+form input::placeholder,
+form textarea::placeholder {
+    color: #829078;
+}
+
+form input:disabled {
+    opacity: 0.5;
+}
+
+.anonymous-option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.anonymous-option input {
+    accent-color: var(--sage);
+}
+
+.full-button {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.form-note {
+    display: block;
+    font-size: 10px;
+    text-align: center;
+    color: var(--sage);
+    margin-top: 13px;
+}
+
+
+/* =========================================
+   KONSELOR
+========================================= */
+
+.counselor-section {
+    background: var(--pale-sage);
+}
+
+.counselor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 23px;
+}
+
+.counselor-card {
+    background: var(--cream);
+    color: var(--olive);
+    border-radius: 20px;
+    padding: 30px 25px;
+    text-align: center;
+    transition: 0.3s;
+    border: 1px solid var(--border);
+}
+
+.counselor-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(63, 77, 56, 0.12);
+}
+
+.counselor-avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    margin: 0 auto 18px;
+    background: var(--pale-sage);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 43px;
+}
+
+.counselor-tag {
+    display: inline-block;
+    background: var(--pale-sage);
+    color: var(--olive);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.counselor-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    margin: 13px 0 8px;
+}
+
+.counselor-card p {
+    font-size: 12px;
+    min-height: 42px;
+    color: var(--sage);
+}
+
+.counselor-button {
+    display: inline-block;
+    margin-top: 20px;
+    background: var(--sage);
+    color: var(--cream);
+    padding: 11px 22px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.counselor-button:hover {
+    background: var(--olive);
+}
+
+.demo-note {
+    text-align: center;
+    font-size: 11px;
+    color: var(--sage);
+    margin-top: 25px;
+}
+
+
+/* =========================================
+   APPOINTMENT
+========================================= */
+
+.appointment-section {
+    background: var(--cream);
+}
+
+.appointment-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.appointment-highlight {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: var(--pale-sage);
+    padding: 17px;
+    border-radius: 14px;
+    margin-top: 25px;
+}
+
+.appointment-highlight > span {
+    font-size: 30px;
+    color: var(--sage);
+}
+
+.appointment-highlight strong,
+.appointment-highlight small {
+    display: block;
+}
+
+.appointment-highlight small {
+    font-size: 11px;
+    color: var(--sage);
+}
+
+
+/* =========================================
+   RUANG PENGETAHUAN
+========================================= */
+
+.knowledge-section {
+    background: var(--pale-sage);
+}
+
+/* Filter kategori */
+
+.knowledge-tabs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: -10px 0 35px;
+}
+
+.knowledge-filter {
+    border: 1px solid var(--sage);
+    background: transparent;
+    color: var(--sage);
+    padding: 9px 22px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.knowledge-filter:hover,
+.knowledge-filter.active {
+    background: var(--sage);
+    color: var(--cream);
+}
+
+/* Grid kartu */
+
+.knowledge-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+.knowledge-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: 0.3s ease;
+    min-width: 0;
+}
+
+.knowledge-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 13px 28px rgba(63, 77, 56, 0.12);
+}
+
+.knowledge-card[hidden] {
+    display: none !important;
+}
+
+.knowledge-image {
+    width: 100%;
+    height: 190px;
+    display: block;
+    object-fit: cover;
+}
+
+.knowledge-content {
+    padding: 23px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.knowledge-label {
+    display: inline-block;
+    align-self: flex-start;
+    background: var(--pale-sage);
+    color: var(--sage);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 13px;
+}
+
+.knowledge-content h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--olive);
+    font-size: 19px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.knowledge-content > p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--sage);
+    margin-bottom: 17px;
+}
+
+/* Tombol artikel dan e-book */
+
+.knowledge-link {
+    display: inline-block;
+    margin-top: auto;
+    padding-top: 13px;
+    border-top: 1px solid var(--border);
+    color: var(--sage);
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.knowledge-link:hover {
+    color: var(--olive);
+    padding-left: 4px;
+}
+
+/* Detail artikel dan tips */
+
+.knowledge-details {
+    margin-top: auto;
+    padding-top: 13px;
+    border-top: 1px solid var(--border);
+}
+
+.knowledge-details summary {
+    color: var(--sage);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+    transition: 0.3s;
+}
+
+.knowledge-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.knowledge-details summary::after {
+    content: "+";
+    float: right;
+    font-size: 17px;
+    line-height: 1;
+}
+
+.knowledge-details[open] summary::after {
+    content: "−";
+}
+
+.knowledge-details summary:hover {
+    color: var(--olive);
+}
+
+.knowledge-details p {
+    color: var(--sage);
+    font-size: 12px;
+    line-height: 1.8;
+    padding-top: 12px;
+}
+
+.knowledge-note {
+    text-align: center;
+    color: var(--sage);
+    font-size: 11px;
+    margin-top: 28px;
+}
+
+
+/* =========================================
+   ARTIKEL LAMA
+   Digunakan apabila HTML masih memakai
+   article-grid dan article-card
+========================================= */
+
+.articles-section {
+    background: var(--pale-sage);
+}
+
+.article-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 23px;
+}
+
+.article-card {
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    transition: 0.3s;
+}
+
+.article-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(63, 77, 56, 0.12);
+}
+
+.article-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.article-content {
+    padding: 22px;
+}
+
+.article-content > span {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--sage);
+}
+
+.article-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--olive);
+    margin: 10px 0 18px;
+}
+
+.article-content a {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--sage);
+}
+
+.article-content a:hover {
+    color: var(--olive);
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+    background: var(--olive);
+    color: var(--cream);
+    padding: 55px 8% 20px;
+    border-radius: 30px 30px 0 0;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 35px;
+    padding-bottom: 35px;
+}
+
+.footer h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+}
+
+.footer h3 {
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.footer-brand > span {
+    font-size: 11px;
+}
+
+.footer-brand p {
+    margin-top: 17px;
+    max-width: 270px;
+    font-size: 12px;
+}
+
+.footer-grid a,
+.footer-grid > div > p {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 10px;
+    color: var(--cream);
+}
+
+.footer-grid a:hover {
+    opacity: 0.7;
+}
+
+.copyright {
+    border-top: 1px solid rgba(243, 235, 221, 0.25);
+    padding-top: 20px;
+    text-align: center;
+    font-size: 11px;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .navbar {
+        padding: 12px 4%;
+        gap: 14px;
+    }
+
+    .nav-menu {
+        gap: 13px;
+    }
+
+    .nav-menu a {
+        font-size: 11px;
+    }
+
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .knowledge-grid,
+    .article-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero {
+        padding: 65px 6%;
+    }
+
+    .story-container,
+    .appointment-container {
+        gap: 35px;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        min-height: auto;
+        padding: 14px 5%;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .logo strong {
+        font-size: 21px;
+    }
+
+    .logo-symbol {
+        font-size: 30px;
+    }
+
+    .nav-button {
+        font-size: 11px;
+        padding: 8px 13px;
+        margin-left: auto;
+    }
+
+    .profile-icon {
+        width: 39px;
+        height: 39px;
+        min-width: 39px;
+    }
+
+    .profile-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .nav-menu {
+        order: 3;
+        width: 100%;
+        margin-left: 0;
+        overflow-x: auto;
+        padding: 8px 0 5px;
+        gap: 22px;
+    }
+
+    .nav-menu a {
+        white-space: nowrap;
+        font-size: 12px;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 55px 7%;
+        gap: 40px;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    .hero-visual {
+        height: 270px;
+    }
+
+    .hero-caption {
+        left: 10px;
+    }
+
+    .section {
+        padding: 65px 6%;
+    }
+
+    .section-heading h2 {
+        font-size: 30px;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-card {
+        min-height: 260px;
+    }
+
+    .story-container,
+    .appointment-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .story-content h2,
+    .appointment-info h2 {
+        font-size: 32px;
+    }
+
+    .story-form-card,
+    .appointment-form-card {
+        padding: 23px;
+    }
+
+    .counselor-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .knowledge-tabs {
+        gap: 8px;
+        margin-bottom: 25px;
+    }
+
+    .knowledge-filter {
+        padding: 8px 16px;
+        font-size: 11px;
+    }
+
+    .knowledge-grid,
+    .article-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .knowledge-image {
+        height: 210px;
+    }
+
+    .article-card img {
+        height: 220px;
+    }
+
+    .footer {
+        padding: 45px 7% 20px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px 20px;
+    }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 400px) {
+
+    .hero h1 {
+        font-size: 33px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons a {
+        text-align: center;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .knowledge-content {
+        padding: 19px;
+    }
+
+    .knowledge-content h3 {
+        font-size: 18px;
+    }
+}
+/* BENTUK FOTO HERO ARUNIKA */
+.hero-visual img {
+    width: 100%;
+    height: 370px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 28px !important;
+    display: block;
+}
+
+/* Tampilan HP */
+@media (max-width: 700px) {
+    .hero-visual img {
+        height: 250px;
+        border-radius: 22px !important;
+    }
+}

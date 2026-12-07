@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARUNIKA | Ruang Cerita dan Konseling</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="arunika.css">
+
+    <style>
+        /* IKON PROFIL */
+        .profile-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 50%;
+            background: #DCE5D5;
+            color: #596B50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            border: 1px solid #C9D6C0;
+            transition: .3s;
+            flex-shrink: 0;
+        }
+
+        .profile-icon:hover {
+            background: #596B50;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .profile-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        /* RUANG PENGETAHUAN */
+        .knowledge-section {
+            padding-top: 85px;
+            padding-bottom: 90px;
+        }
+
+        .knowledge-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 0 auto 32px;
+        }
+
+        .knowledge-filter {
+            border: 1px solid #D6DFCE;
+            background: #FFFEFA;
+            color: #596B50;
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .knowledge-filter:hover,
+        .knowledge-filter.active {
+            background: #596B50;
+            color: white;
+            border-color: #596B50;
+        }
+
+        .knowledge-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .knowledge-card {
+            background: #FFFEFA;
+            border: 1px solid #E7E8DD;
+            border-radius: 17px;
+            overflow: hidden;
+            box-shadow: 0 7px 22px rgba(63, 80, 56, .06);
+            display: flex;
+            flex-direction: column;
+            transition: .25s ease;
+        }
+
+        .knowledge-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 26px rgba(63, 80, 56, .11);
+        }
+
+        .knowledge-card[hidden] {
+            display: none !important;
+        }
+
+        .knowledge-image {
+            width: 100%;
+            height: 185px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .knowledge-content {
+            padding: 21px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            flex: 1;
+        }
+
+        .knowledge-label {
+            display: inline-block;
+            color: #596B50;
+            background: #DCE5D5;
+            border-radius: 30px;
+            padding: 6px 11px;
+            margin-bottom: 12px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .7px;
+        }
+
+        .knowledge-content h3 {
+            color: #3F5038;
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            line-height: 1.35;
+            margin-bottom: 9px;
+        }
+
+        .knowledge-content > p {
+            color: #7D8677;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .knowledge-details {
+            width: 100%;
+            margin-top: auto;
+            border-top: 1px solid #E7E8DD;
+            padding-top: 13px;
+        }
+
+        .knowledge-details summary {
+            color: #596B50;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .knowledge-details summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .knowledge-details summary::after {
+            content: '+';
+            float: right;
+            font-size: 17px;
+        }
+
+        .knowledge-details[open] summary::after {
+            content: '−';
+        }
+
+        .knowledge-details p {
+            color: #6F796A;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-top: 11px;
+        }
+
+        .knowledge-link {
+            display: inline-block;
+            margin-top: auto;
+            padding: 11px 15px;
+            border-radius: 9px;
+            background: #596B50;
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .2s;
+            text-decoration: none;
+        }
+
+        .knowledge-link:hover {
+            background: #3F5038;
+        }
+
+        .knowledge-note {
+            margin-top: 25px;
+            color: #899083;
+            font-size: 12px;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        /* BALASAN KONSELOR */
+        .replies-section {
+            background: #DCE5D5;
+        }
+
+        .reply-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .reply-card {
+            background: #F3EBDD;
+            border: 1px solid rgba(89, 107, 80, .16);
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 7px 20px rgba(63, 77, 56, .05);
+            min-width: 0;
+        }
+
+        .reply-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .reply-category {
+            display: inline-block;
+            color: #596B50;
+            background: #DCE5D5;
+            border-radius: 30px;
+            padding: 5px 11px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .5px;
+        }
+
+        .reply-status {
+            display: inline-block;
+            border-radius: 30px;
+            padding: 5px 10px;
+            background: #ECE4CE;
+            color: #806B3C;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .reply-status.is-replied {
+            background: #DCE5D5;
+            color: #435B3B;
+        }
+
+        .reply-card h3 {
+            color: #3F4D38;
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .reply-date {
+            color: #7D8677;
+            font-size: 11px;
+            margin-bottom: 12px;
+        }
+
+        .reply-story {
+            color: #596B50;
+            background: #FFFEFA;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 13px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .reply-answer {
+            margin-top: 15px;
+            padding: 15px;
+            border-left: 3px solid #596B50;
+            border-radius: 0 12px 12px 0;
+            background: #FFFEFA;
+        }
+
+        .reply-answer strong {
+            display: block;
+            color: #3F4D38;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .reply-answer p {
+            color: #596B50;
+            font-size: 13px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .reply-pending {
+            margin-top: 14px;
+            color: #7D765E;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .reply-empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 30px 20px;
+            border: 1px dashed rgba(89, 107, 80, .35);
+            border-radius: 16px;
+            color: #596B50;
+            background: rgba(255, 254, 250, .55);
+            font-size: 13px;
+        }
+
+        .reply-refresh {
+            display: block;
+            margin: 25px auto 0;
+            border: 1px solid #596B50;
+            color: #596B50;
+            background: transparent;
+            border-radius: 30px;
+            padding: 10px 20px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .reply-refresh:hover {
+            color: #F3EBDD;
+            background: #596B50;
+        }
+
+        .reply-load-message {
+            text-align: center;
+            color: #596B50;
+            font-size: 12px;
+            margin-bottom: 18px;
+        }
+
+        /* DROPDOWN KONSELOR */
+        #selectedCounselor {
+            width: 100%;
+        }
+
+        @media (max-width: 900px) {
+            .knowledge-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 700px) {
+            .knowledge-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .knowledge-image {
+                height: 200px;
+            }
+
+            .knowledge-filter {
+                padding: 9px 15px;
+                font-size: 13px;
+            }
+
+            .reply-list {
+                grid-template-columns: 1fr;
+            }
+
+            .reply-card {
+                padding: 19px;
+            }
+
+            .reply-card-top {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <a href="#beranda" class="logo">
+        <span class="logo-symbol">☀</span>
+        <span>
+            <strong>ARUNIKA</strong>
+            <small>Bimbingan & Konseling</small>
+        </span>
+    </a>
+
+    <nav class="nav-menu">
+        <a href="#beranda">Beranda</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#cerita">Ruang Cerita</a>
+        <a href="#balasan">Balasan Konselor</a>
+        <a href="#konselor">Konselor</a>
+        <a href="#artikel">Ruang Pengetahuan</a>
+    </nav>
+
+    <a href="#jadwal" class="nav-button">Konsultasi ↗</a>
+
+    <!-- IKON PROFIL -->
+    <a href="profile-user.html" class="profile-icon"
+       title="Profil Saya" aria-label="Buka Profil Saya">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
+        </svg>
+    </a>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="beranda">
+    <div class="hero-content">
+        <span class="eyebrow">SELAMAT DATANG DI ARUNIKA</span>
+
+        <p style="color: #596B50; font-size: 17px; font-weight: 600; margin: 14px 0 10px;">
+            Hii, <strong id="namaPengguna">Pengguna</strong>! Mau cerita apa hari ini?
+        </p>
+
+        <h1>
+            Kamu Tidak Harus
+            Menghadapi Semuanya
+            <span>Sendirian.</span>
+        </h1>
+
+        <p>
+            Setiap orang memiliki cerita dan perjalanan hidupnya
+            masing-masing. ARUNIKA hadir sebagai ruang yang nyaman
+            untuk berbagi cerita, mendapatkan pendampingan, dan
+            menemukan kembali kekuatan dalam diri.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#cerita" class="btn-primary">Mulai Bercerita →</a>
+            <a href="#konselor" class="btn-outline">Temukan Konselor</a>
+        </div>
+
+        <div class="hero-note">
+            ✦ Setiap cerita layak didengarkan dan dihargai.
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <img
+            src="https://images.unsplash.com/photo-1760551913896-1439ced32662?auto=format&fit=crop&w=1400&q=85"
+            alt="Hutan hijau dengan cahaya matahari pagi">
+
+        <div class="hero-caption">
+            <span>☀</span>
+            <div>
+                <strong>Mulai dari dirimu.</strong>
+                <small>Setiap langkah memiliki arti.</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- LAYANAN UTAMA -->
+<section class="services section" id="layanan">
+    <div class="section-heading">
+        <span class="eyebrow">RUANG UNTUK BERTUMBUH</span>
+        <h2>Apa yang Kamu Butuhkan?</h2>
+        <p>
+            Temukan layanan yang sesuai dengan kebutuhan dan
+            perjalananmu bersama ARUNIKA.
+        </p>
+    </div>
+
+    <div class="service-grid">
+
+        <a href="#cerita" class="service-card">
+            <div class="service-icon">✎</div>
+            <span class="service-number">01</span>
+            <h3>Ruang Cerita</h3>
+            <p>
+                Tuliskan apa yang sedang kamu pikirkan,
+                rasakan, atau alami. Ceritamu layak didengarkan.
+            </p>
+            <span class="service-link">Ceritakan Sekarang →</span>
+        </a>
+
+        <a href="#konselor" class="service-card">
+            <div class="service-icon">♡</div>
+            <span class="service-number">02</span>
+            <h3>Konsultasi</h3>
+            <p>
+                Dapatkan pendampingan melalui sesi konsultasi
+                bersama konselor yang sesuai dengan kebutuhanmu.
+            </p>
+            <span class="service-link">Cari Konselor →</span>
+        </a>
+
+        <a href="#jadwal" class="service-card">
+            <div class="service-icon">▦</div>
+            <span class="service-number">03</span>
+            <h3>Jadwal Konsultasi</h3>
+            <p>
+                Ajukan waktu konsultasi dan pantau status
+                pengajuan pertemuanmu.
+            </p>
+            <span class="service-link">Ajukan Jadwal →</span>
+        </a>
+
+        <a href="#artikel" class="service-card">
+            <div class="service-icon">▤</div>
+            <span class="service-number">04</span>
+            <h3>Artikel & Edukasi</h3>
+            <p>
+                Temukan wawasan seputar pengembangan diri,
+                hubungan sosial, dan kesehatan mental.
+            </p>
+            <span class="service-link">Baca Artikel →</span>
+        </a>
+
+    </div>
+</section>
+
+<!-- RUANG CERITA -->
+<section class="story-section section" id="cerita">
+    <div class="story-container">
+
+        <div class="story-content">
+            <span class="eyebrow">KAMI SIAP MENDENGARKAN</span>
+
+            <h2>
+                Ada Sesuatu yang Ingin Kamu
+                <span>Ceritakan?</span>
+            </h2>
+
+            <p>
+                Terkadang, mengungkapkan apa yang kita rasakan
+                menjadi langkah awal untuk memahami diri sendiri.
+                Tidak perlu menyusun kata-kata yang sempurna.
+                Mulailah dari apa yang ingin kamu sampaikan.
+            </p>
+
+            <div class="story-points">
+                <div>✓ Kamu boleh bercerita dengan jujur.</div>
+                <div>✓ Kamu dapat memilih opsi anonim.</div>
+                <div>✓ Jangan cantumkan informasi pribadi yang sensitif.</div>
+            </div>
+        </div>
+
+        <div class="story-form-card">
+            <div class="form-heading">
+                <span class="form-icon">✎</span>
+                <div>
+                    <h3>Ruang Ceritamu</h3>
+                    <p>Mulai tuliskan ceritamu di sini.</p>
+                </div>
+            </div>
+
+            <form id="storyForm">
+                <label for="storyName">Nama</label>
+                <input
+                    type="text"
+                    id="storyName"
+                    placeholder="Masukkan nama kamu">
+
+                <label class="anonymous-option">
+                    <input type="checkbox" id="anonymous">
+                    Saya ingin bercerita secara anonim
+                </label>
+
+                <label for="storyCategory">Kategori cerita</label>
+                <select id="storyCategory" required>
+                    <option value="">Pilih kategori</option>
+                    <option>Masalah pribadi</option>
+                    <option>Pendidikan dan akademik</option>
+                    <option>Keluarga</option>
+                    <option>Pertemanan dan hubungan sosial</option>
+                    <option>Pengembangan diri</option>
+                    <option>Lainnya</option>
+                </select>
+
+                <label for="storyText">Ceritakan yang sedang kamu alami</label>
+                <textarea
+                    id="storyText"
+                    rows="5"
+                    placeholder="Tuliskan ceritamu di sini..."
+                    required></textarea>
+
+                <button type="submit" class="btn-primary full-button">
+                    Kirim Cerita →
+                </button>
+
+                <small class="form-note">
+                    Pastikan kamu tidak mencantumkan informasi
+                    pribadi yang tidak perlu.
+                </small>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+<!-- BALASAN KONSELOR -->
+<section class="replies-section section" id="balasan">
+    <div class="section-heading">
+        <span class="eyebrow">PENDAMPINGAN UNTUKMU</span>
+        <h2>Balasan Konselor</h2>
+        <p>
+            Lihat tanggapan konselor terhadap cerita yang sudah kamu kirim.
+            Cerita dan balasan ditampilkan berdasarkan akun pengirim.
+        </p>
+    </div>
+
+    <div id="replyLoadMessage"
+         class="reply-load-message"
+         role="status">
+        Memuat cerita dan balasan...
+    </div>
+
+    <div id="daftarBalasanCerita"
+         class="reply-list"
+         aria-live="polite">
+    </div>
+
+    <button type="button"
+            class="reply-refresh"
+            id="refreshBalasan">
+        ↻ Perbarui Balasan
+    </button>
+</section>
+
+<!-- KONSELOR -->
+<section class="counselor-section section" id="konselor">
+    <div class="section-heading">
+        <span class="eyebrow">PENDAMPING PERJALANANMU</span>
+        <h2>Temukan Konselor</h2>
+        <p>
+            Pilih pendamping sesuai dengan topik yang ingin
+            kamu diskusikan.
+        </p>
+    </div>
+
+    <div class="counselor-grid">
+
+        <div class="counselor-card">
+            <div class="counselor-avatar">👩🏻</div>
+            <span class="counselor-tag">Konseling Individu</span>
+            <h3>Safira</h3>
+            <p>Topik: Pengembangan diri dan kepercayaan diri</p>
+            <a href="#jadwal"
+               class="counselor-button"
+               data-konselor="Safira">
+                Pilih Konselor →
+            </a>
+        </div>
+
+        <div class="counselor-card">
+            <div class="counselor-avatar">👩🏻</div>
+            <span class="counselor-tag">Konseling Akademik</span>
+            <h3>Citra</h3>
+            <p>Topik: Pendidikan dan permasalahan akademik</p>
+            <a href="#jadwal"
+               class="counselor-button"
+               data-konselor="Citra">
+                Pilih Konselor →
+            </a>
+        </div>
+
+        <div class="counselor-card">
+            <div class="counselor-avatar">👩🏼</div>
+            <span class="counselor-tag">Konseling Sosial</span>
+            <h3>Yuni</h3>
+            <p>Topik: Keluarga dan hubungan sosial</p>
+            <a href="#jadwal"
+               class="counselor-button"
+               data-konselor="Yuni">
+                Pilih Konselor →
+            </a>
+        </div>
+
+    </div>
+
+    <p class="demo-note">
+        Profil konselor di atas merupakan contoh tampilan,
+        bukan identitas tenaga profesional yang telah diverifikasi.
+    </p>
+</section>
+
+<!-- FORM JADWAL -->
+<section class="appointment-section section" id="jadwal">
+    <div class="appointment-container">
+
+        <div class="appointment-info">
+            <span class="eyebrow">LANGKAH BERIKUTNYA</span>
+
+            <h2>
+                Atur Waktu untuk
+                <span>Dirimu Sendiri.</span>
+            </h2>
+
+            <p>
+                Luangkan waktu untuk berbicara, memahami
+                permasalahan, dan mendapatkan pendampingan.
+                Ajukan jadwal konsultasi melalui formulir berikut.
+            </p>
+
+            <div class="appointment-highlight">
+                <span>♡</span>
+                <div>
+                    <strong>Dirimu juga perlu didengarkan.</strong>
+                    <small>Mulai dengan satu langkah sederhana.</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="appointment-form-card">
+            <h3>Ajukan Konsultasi</h3>
+            <p>Lengkapi informasi berikut.</p>
+
+            <form id="appointmentForm">
+                <label for="appointmentName">Nama lengkap</label>
+                <input
+                    type="text"
+                    id="appointmentName"
+                    placeholder="Nama kamu"
+                    required>
+
+                <label for="appointmentEmail">Email</label>
+                <input
+                    type="email"
+                    id="appointmentEmail"
+                    placeholder="nama@email.com"
+                    required>
+
+                <!-- DROPDOWN KONSELOR HANYA ADA DI DALAM FORM -->
+                <label for="selectedCounselor">Pilih konselor</label>
+                <select id="selectedCounselor"
+                        name="konselor"
+                        required>
+                    <option value="">Pilih konselor</option>
+                    <option value="Safira">Safira</option>
+                    <option value="Citra">Citra</option>
+                    <option value="Yuni">Yuni</option>
+                </select>
+
+                <label for="appointmentDate">Tanggal konsultasi</label>
+                <input
+                    type="date"
+                    id="appointmentDate"
+                    required>
+
+                <label for="appointmentType">Metode konsultasi</label>
+                <select id="appointmentType" required>
+                    <option value="">Pilih metode</option>
+                    <option value="Online">Online</option>
+                    <option value="Tatap muka">Tatap muka</option>
+                </select>
+
+                <button type="submit" class="btn-primary full-button">
+                    Kirim Pengajuan →
+                </button>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+<!-- RUANG PENGETAHUAN -->
+<section class="knowledge-section section" id="artikel">
+    <div class="section-heading">
+        <span class="eyebrow">WAWASAN DAN INSPIRASI</span>
+        <h2>Ruang Pengetahuan</h2>
+        <p>
+            Temukan artikel, e-book, dan tips sederhana untuk
+            membantu perjalanan serta pengembangan dirimu.
+        </p>
+    </div>
+
+    <div class="knowledge-tabs" aria-label="Filter kategori pengetahuan">
+        <button type="button"
+                class="knowledge-filter active"
+                data-filter="semua"
+                aria-pressed="true">
+            Semua
+        </button>
+
+        <button type="button"
+                class="knowledge-filter"
+                data-filter="artikel"
+                aria-pressed="false">
+            Artikel
+        </button>
+
+        <button type="button"
+                class="knowledge-filter"
+                data-filter="ebook"
+                aria-pressed="false">
+            E-book
+        </button>
+
+        <button type="button"
+                class="knowledge-filter"
+                data-filter="tips"
+                aria-pressed="false">
+            Tips
+        </button>
+    </div>
+
+    <div class="knowledge-grid">
+
+        <!-- ARTIKEL 1 -->
+        <article class="knowledge-card" data-category="artikel">
+            <img
+                class="knowledge-image"
+                src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800"
+                alt="Buku catatan dan alat tulis">
+
+            <div class="knowledge-content">
+                <span class="knowledge-label">ARTIKEL</span>
+                <h3>Mengenali dan Memahami Perasaan Diri</h3>
+                <p>Belajar mengenali emosi dan memahami hal-hal yang sedang dirasakan.</p>
+
+                <details class="knowledge-details">
+                    <summary>Baca ringkasan</summary>
+                    <p>
+                        Mengenali perasaan dapat dimulai dengan memberi jeda,
+                        menamai emosi yang muncul, dan mencoba memahami situasi
+                        yang memicunya.
+                    </p>
+                </details>
+            </div>
+        </article>
+
+        <!-- ARTIKEL 2 -->
+        <article class="knowledge-card" data-category="artikel">
+            <img
+                class="knowledge-image"
+                src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=800"
+                alt="Pemandangan matahari pagi">
+
+            <div class="knowledge-content">
+                <span class="knowledge-label">ARTIKEL</span>
+                <h3>Belajar Menghargai Setiap Proses Kehidupan</h3>
+                <p>Memahami bahwa setiap orang memiliki proses dan waktunya masing-masing.</p>
+
+                <details class="knowledge-details">
+                    <summary>Baca ringkasan</summary>
+                    <p>
+                        Menghargai proses berarti memperhatikan langkah kecil,
+                        belajar dari pengalaman, dan tidak terus-menerus
+                        membandingkan perjalanan diri dengan orang lain.
+                    </p>
+                </details>
+            </div>
+        </article>
+
+        <!-- E-BOOK 1 -->
+        <article class="knowledge-card" data-category="ebook">
+            <img
+                class="knowledge-image"
+                src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=800"
+                alt="Buku terbuka di atas meja">
+
+            <div class="knowledge-content">
+                <span class="knowledge-label">E-BOOK</span>
+                <h3>Panduan Mengenal Diri Sendiri</h3>
+                <p>Bacaan digital untuk mulai memahami minat, nilai, dan potensi diri.</p>
+                <a class="knowledge-link" href="ebook.html?buku=mengenal-diri">
+                    Lihat E-book →
+                </a>
+            </div>
+        </article>
+
+        <!-- E-BOOK 2 -->
+        <article class="knowledge-card" data-category="ebook">
+            <img
+                class="knowledge-image"
+                src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=800"
+                alt="Buku dan suasana membaca">
+
+            <div class="knowledge-content">
+                <span class="knowledge-label">E-BOOK</span>
+                <h3>Mengelola Emosi dengan Bijak</h3>
+                <p>Panduan dasar untuk mengenali emosi dan meresponsnya dengan lebih tenang.</p>
+                <a class="knowledge-link" href="ebook.html?buku=mengelola-emosi">
+                    Lihat E-book →
+                </a>
+            </div>
+        </article>
+
+        <!-- TIPS 1 -->
+        <article class="knowledge-card" data-category="tips">
+            <img
+                class="knowledge-image"
+                src="https://images.unsplash.com/photo-1517842645767-c639042777db?w=800"
+                alt="Buku catatan untuk membuat perencanaan">
+
+            <div class="knowledge-content">
+                <span class="knowledge-label">TIPS</span>
+                <h3>Mengatur Waktu dengan Lebih Terarah</h3>
+                <p>Cara sederhana menyusun kegiatan dan menentukan prioritas.</p>
+
+                <details class="knowledge-details">
+                    <summary>Lihat tips</summary>
+                    <p>
+                        Tulis kegiatan yang perlu dilakukan, pilih beberapa
+                        prioritas utama, pecah tugas besar menjadi langkah kecil,
+                        dan sisakan waktu istirahat.
+                    </p>
+                </details>
+            </div>
+        </article>
+
+        <!-- TIPS 2 -->
+        <article class="knowledge-card" data-category="tips">
+            <img
+                class="knowledge-image"
+                src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=800"
+                alt="Meja kerja dengan buku catatan">
+
+            <div class="knowledge-content">
+                <span class="knowledge-label">TIPS</span>
+                <h3>Membangun Kebiasaan Positif</h3>
+                <p>Mulai perubahan dari kebiasaan kecil yang realistis dilakukan.</p>
+
+                <details class="knowledge-details">
+                    <summary>Lihat tips</summary>
+                    <p>
+                        Pilih satu kebiasaan sederhana, tentukan waktu untuk
+                        melakukannya, dan lakukan secara bertahap.
+                    </p>
+                </details>
+            </div>
+        </article>
+
+    </div>
+
+    <p class="knowledge-note">
+        Konten ini merupakan materi edukasi umum dan bukan pengganti
+        pendampingan profesional. Halaman khusus e-book akan dihubungkan
+        melalui tombol Lihat E-book.
+    </p>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="kontak">
+    <div class="footer-grid">
+
+        <div class="footer-brand">
+            <h2>☀ ARUNIKA</h2>
+            <span>Bimbingan & Konseling</span>
+            <p>
+                Menjadi ruang untuk bercerita, memahami diri,
+                dan menemukan cahaya dalam setiap perjalanan.
+            </p>
+        </div>
+
+        <div>
+            <h3>Navigasi</h3>
+            <a href="#beranda">Beranda</a>
+            <a href="#layanan">Layanan</a>
+            <a href="#cerita">Ruang Cerita</a>
+            <a href="#konselor">Konselor</a>
+        </div>
+
+        <div>
+            <h3>Layanan</h3>
+            <a href="#cerita">Kirim Cerita</a>
+            <a href="#konselor">Cari Konselor</a>
+            <a href="#jadwal">Jadwal Konsultasi</a>
+            <a href="#artikel">Artikel</a>
+        </div>
+
+        <div>
+            <h3>Hubungi Kami</h3>
+            <p>Email: info@arunika.id</p>
+            <p>Instagram: @arunika</p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 ARUNIKA. Semua hak dilindungi.
+    </div>
+</footer>
+
+<script>
+// ===================================
+// DATA PENGGUNA YANG LOGIN
+// ===================================
+
+const namaAkun = sessionStorage.getItem("namaPengguna");
+const emailAkun = sessionStorage.getItem("emailPengguna");
+
+const anonymous = document.getElementById("anonymous");
+const storyName = document.getElementById("storyName");
+const appointmentName = document.getElementById("appointmentName");
+const selectedCounselor = document.getElementById("selectedCounselor");
+
+// Periksa akun pengguna
+if (!namaAkun || !emailAkun) {
+    window.location.replace("login-user.html");
+} else {
+    document.getElementById("namaPengguna").textContent = namaAkun;
+    storyName.value = namaAkun;
+    appointmentName.value = namaAkun;
+}
+
+// ===================================
+// PENGATURAN CERITA ANONIM
+// ===================================
+
+anonymous.addEventListener("change", function() {
+    storyName.disabled = this.checked;
+    storyName.required = !this.checked;
+    storyName.value = this.checked ? "" : namaAkun;
+
+    storyName.placeholder = this.checked
+        ? "Nama disembunyikan"
+        : "Masukkan nama kamu";
+});
+
+// ===================================
+// PILIH KONSELOR DARI KARTU KONSELOR
+// ===================================
+
+document.querySelectorAll("[data-konselor]").forEach(function(tombol) {
+    tombol.addEventListener("click", function() {
+        const namaKonselor = this.dataset.konselor;
+
+        selectedCounselor.value = namaKonselor;
+    });
+});
+
+// ===================================
+// KIRIM CERITA KE SERVER
+// ===================================
+
+document.getElementById("storyForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const dataCerita = {
+        nama: storyName.value.trim(),
+        emailPengguna: emailAkun,
+        anonim: anonymous.checked,
+        kategori: document.getElementById("storyCategory").value,
+        cerita: document.getElementById("storyText").value.trim()
+    };
+
+    if (!dataCerita.anonim && !dataCerita.nama) {
+        alert("Silakan isi nama atau pilih opsi anonim.");
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/cerita", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(dataCerita)
+        });
+
+        const hasil = await response.json();
+
+        if (!response.ok) {
+            alert(hasil.pesan || "Cerita gagal dikirim.");
+            return;
+        }
+
+        alert(hasil.pesan || "Cerita berhasil dikirim!");
+
+        await muatBalasanCerita();
+
+        this.reset();
+
+        storyName.disabled = false;
+        storyName.required = true;
+        storyName.value = namaAkun;
+        storyName.placeholder = "Masukkan nama kamu";
+
+    } catch (error) {
+        alert("Tidak dapat terhubung ke server. Pastikan server ARUNIKA sedang berjalan.");
+        console.error(error);
+    }
+});
+
+// ===================================
+// KIRIM JADWAL KONSULTASI KE SERVER
+// ===================================
+
+document.getElementById("appointmentForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const dataKonsultasi = {
+        nama: document.getElementById("appointmentName").value.trim(),
+        email: document.getElementById("appointmentEmail").value.trim(),
+        konselor: selectedCounselor.value,
+        tanggal: document.getElementById("appointmentDate").value,
+        metode: document.getElementById("appointmentType").value
+    };
+
+    try {
+        const response = await fetch("/api/konsultasi", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(dataKonsultasi)
+        });
+
+        const hasil = await response.json();
+
+        if (!response.ok) {
+            alert(hasil.pesan || "Pengajuan gagal dikirim.");
+            return;
+        }
+
+        alert(hasil.pesan || "Pengajuan berhasil dikirim!");
+
+        this.reset();
+        appointmentName.value = namaAkun;
+
+    } catch (error) {
+        alert("Tidak dapat terhubung ke server. Pastikan server ARUNIKA sedang berjalan.");
+        console.error(error);
+    }
+});
+
+// ===================================
+// FUNGSI MEMBUAT ELEMEN HTML
+// ===================================
+
+function buatElemen(tag, className, teks) {
+    const elemen = document.createElement(tag);
+
+    if (className) {
+        elemen.className = className;
+    }
+
+    if (teks !== undefined && teks !== null) {
+        elemen.textContent = teks;
+    }
+
+    return elemen;
+}
+
+// ===================================
+// FORMAT TANGGAL
+// ===================================
+
+function formatTanggal(nilai) {
+    if (!nilai) {
+        return "Tanggal tidak tersedia";
+    }
+
+    const tanggal = new Date(nilai);
+
+    if (Number.isNaN(tanggal.getTime())) {
+        return String(nilai);
+    }
+
+    return tanggal.toLocaleString("id-ID", {
+        dateStyle: "medium",
+        timeStyle: "short"
+    });
+}
+
+// ===================================
+// MEMUAT CERITA DAN BALASAN KONSELOR
+// ===================================
+
+async function muatBalasanCerita() {
+    const daftar = document.getElementById("daftarBalasanCerita");
+    const pesan = document.getElementById("replyLoadMessage");
+
+    if (!daftar || !pesan || !emailAkun) {
+        return;
+    }
+
+    daftar.replaceChildren();
+    pesan.textContent = "Memuat cerita dan balasan...";
+
+    try {
+        const response = await fetch(
+            "/api/cerita/pengguna?email=" + encodeURIComponent(emailAkun)
+        );
+
+        const hasil = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                hasil.pesan || "Cerita belum dapat dimuat."
+            );
+        }
+
+        const daftarCerita = Array.isArray(hasil.cerita)
+            ? hasil.cerita
+            : [];
+
+        if (daftarCerita.length === 0) {
+            pesan.textContent =
+                "Belum ada cerita yang kamu kirim melalui akun ini.";
+
+            daftar.appendChild(
+                buatElemen(
+                    "div",
+                    "reply-empty",
+                    "Cerita yang kamu kirim nantinya akan muncul di sini bersama status penanganan dan balasan konselor."
+                )
+            );
+
+            return;
+        }
+
+        // Cerita terbaru ditampilkan paling atas
+        daftarCerita.sort(function(a, b) {
+            const waktuA = new Date(
+                a.tanggalDibuat || a.tanggal || a.createdAt || 0
+            ).getTime();
+
+            const waktuB = new Date(
+                b.tanggalDibuat || b.tanggal || b.createdAt || 0
+            ).getTime();
+
+            return waktuB - waktuA;
+        });
+
+        let jumlahDibalas = 0;
+
+        daftarCerita.forEach(function(item) {
+            const sudahDibalas = Boolean(
+                item.balasan && String(item.balasan).trim()
+            );
+
+            if (sudahDibalas) {
+                jumlahDibalas++;
+            }
+
+            const kartu = buatElemen("article", "reply-card");
+            const bagianAtas = buatElemen("div", "reply-card-top");
+
+            const kategori = buatElemen(
+                "span",
+                "reply-category",
+                item.kategori || "Cerita"
+            );
+
+            let teksStatus = "Menunggu balasan";
+
+            if (sudahDibalas) {
+                teksStatus = "Sudah dibalas";
+            } else if (
+                item.status === "Sedang Ditangani" ||
+                item.status === "diambil"
+            ) {
+                teksStatus = "Sedang ditangani";
+            } else if (item.status === "Selesai") {
+                teksStatus = "Selesai";
+            }
+
+            const status = buatElemen(
+                "span",
+                "reply-status" + (sudahDibalas ? " is-replied" : ""),
+                teksStatus
+            );
+
+            bagianAtas.append(kategori, status);
+            kartu.appendChild(bagianAtas);
+
+            kartu.appendChild(
+                buatElemen("h3", "", "Cerita kamu")
+            );
+
+            kartu.appendChild(
+                buatElemen(
+                    "div",
+                    "reply-date",
+                    "Dikirim: " + formatTanggal(
+                        item.tanggalDibuat ||
+                        item.tanggal ||
+                        item.createdAt
+                    )
+                )
+            );
+
+            kartu.appendChild(
+                buatElemen(
+                    "div",
+                    "reply-story",
+                    item.cerita || "Isi cerita tidak tersedia."
+                )
+            );
+
+            if (sudahDibalas) {
+                const kotakBalasan = buatElemen(
+                    "div",
+                    "reply-answer"
+                );
+
+                const namaKonselor =
+                    item.namaKonselor ||
+                    item.konselorPenanggungJawab ||
+                    item.konselor ||
+                    "Konselor ARUNIKA";
+
+                kotakBalasan.appendChild(
+                    buatElemen(
+                        "strong",
+                        "",
+                        "Balasan dari " + namaKonselor
+                    )
+                );
+
+                kotakBalasan.appendChild(
+                    buatElemen("p", "", item.balasan)
+                );
+
+                if (item.tanggalBalasan) {
+                    kotakBalasan.appendChild(
+                        buatElemen(
+                            "small",
+                            "reply-date",
+                            "Dibalas: " + formatTanggal(item.tanggalBalasan)
+                        )
+                    );
+                }
+
+                kartu.appendChild(kotakBalasan);
+
+            } else {
+                kartu.appendChild(
+                    buatElemen(
+                        "p",
+                        "reply-pending",
+                        "Cerita kamu sudah tercatat. Balasan akan muncul di sini setelah konselor mengirim tanggapan."
+                    )
+                );
+            }
+
+            daftar.appendChild(kartu);
+        });
+
+        pesan.textContent =
+            "Ada " + daftarCerita.length +
+            " cerita. " + jumlahDibalas +
+            " sudah mendapat balasan.";
+
+    } catch (error) {
+        pesan.textContent =
+            error.message ||
+            "Tidak dapat memuat balasan. Pastikan server ARUNIKA berjalan.";
+
+        daftar.replaceChildren();
+
+        daftar.appendChild(
+            buatElemen(
+                "div",
+                "reply-empty",
+                "Balasan belum dapat dimuat. Coba tekan tombol Perbarui Balasan."
+            )
+        );
+
+        console.error("Gagal memuat balasan cerita:", error);
+    }
+}
+
+// ===================================
+// TOMBOL PERBARUI BALASAN
+// ===================================
+
+document.getElementById("refreshBalasan").addEventListener(
+    "click",
+    muatBalasanCerita
+);
+
+// ===================================
+// FILTER RUANG PENGETAHUAN
+// ===================================
+
+const tombolFilter = document.querySelectorAll(".knowledge-filter");
+const kartuPengetahuan = document.querySelectorAll(".knowledge-card");
+
+tombolFilter.forEach(function(tombol) {
+    tombol.addEventListener("click", function() {
+        const kategori = this.dataset.filter;
+
+        tombolFilter.forEach(function(item) {
+            item.classList.remove("active");
+            item.setAttribute("aria-pressed", "false");
+        });
+
+        this.classList.add("active");
+        this.setAttribute("aria-pressed", "true");
+
+        kartuPengetahuan.forEach(function(kartu) {
+            const cocok =
+                kategori === "semua" ||
+                kartu.dataset.category === kategori;
+
+            kartu.hidden = !cocok;
+        });
+    });
+});
+
+// ===================================
+// MUAT BALASAN SAAT HALAMAN DIBUKA
+// ===================================
+
+muatBalasanCerita();
+
+</script>
+
+</body>
+</html>

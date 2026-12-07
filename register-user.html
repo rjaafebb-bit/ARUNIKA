@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Pengguna | ARUNIKA</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #F3EBDD;
+            padding: 20px;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 430px;
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            text-align: center;
+            color: #596B50;
+            font-size: 30px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        h2 {
+            color: #3F4D38;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: #444;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            margin-bottom: 17px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #596B50;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #596B50;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        button:hover {
+            background: #3F4D38;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .login-link a {
+            color: #596B50;
+            font-weight: bold;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="register-container">
+
+    <div class="logo">ARUNIKA</div>
+    <p class="subtitle">Ruang untuk didengar dan dipahami.</p>
+
+    <h2>Buat Akun Baru</h2>
+    <p class="description">
+        Daftarkan dirimu untuk mulai menggunakan layanan ARUNIKA.
+    </p>
+
+    <form id="registerForm">
+
+        <label>Nama Lengkap</label>
+        <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Masukkan email aktif" required>
+
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Minimal 8 karakter" required>
+
+        <label>Konfirmasi Password</label>
+        <input type="password" id="konfirmasi" placeholder="Ulangi password" required>
+
+        <button type="submit" id="daftarBtn">Daftar Sekarang</button>
+
+        <p class="message" id="pesan"></p>
+
+    </form>
+
+    <div class="login-link">
+        Sudah punya akun?
+        <a href="login-user.html">Masuk di sini</a>
+    </div>
+
+</div>
+
+<script>
+    const form = document.getElementById("registerForm");
+    const pesan = document.getElementById("pesan");
+    const tombol = document.getElementById("daftarBtn");
+
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const nama = document.getElementById("nama").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+        const konfirmasi = document.getElementById("konfirmasi").value;
+
+        if (nama.length < 2) {
+            pesan.textContent = "Nama minimal 2 karakter.";
+            pesan.style.color = "red";
+            return;
+        }
+
+        if (password.length < 8) {
+            pesan.textContent = "Password minimal 8 karakter.";
+            pesan.style.color = "red";
+            return;
+        }
+
+        if (password !== konfirmasi) {
+            pesan.textContent = "Konfirmasi password tidak cocok.";
+            pesan.style.color = "red";
+            return;
+        }
+
+        tombol.disabled = true;
+        tombol.textContent = "Memproses...";
+        pesan.textContent = "";
+
+        try {
+            const response = await fetch("/api/register-user", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    nama: nama,
+                    email: email,
+                    password: password
+                })
+            });
+
+            const hasil = await response.json();
+
+            if (!response.ok) {
+                throw new Error(hasil.pesan || "Pendaftaran gagal.");
+            }
+
+            pesan.style.color = "green";
+            pesan.textContent = hasil.pesan;
+
+            form.reset();
+
+            setTimeout(function() {
+                window.location.href = "login-user.html";
+            }, 1500);
+
+        } catch (error) {
+            pesan.style.color = "red";
+            pesan.textContent = error.message;
+        } finally {
+            tombol.disabled = false;
+            tombol.textContent = "Daftar Sekarang";
+        }
+    });
+</script>
+
+</body>
+</html>
